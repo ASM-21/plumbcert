@@ -38,6 +38,9 @@ NUMERIC_CHECKS = [
     ("tolstack axial gap limits", "tolstack", "tolstack",
      ["../examples/axial_gap.json"],
      [(r"worst-case     : \[([\d.]+), ([\d.]+)\]", ["tolstack/README.md"])]),
+    ("tolstack dowel fit virtual condition", "tolstack", "tolstack",
+     ["../examples/dowel_fit.json"],
+     [(r"plate A dowel: .* VC ([\d.]+)", ["tolstack/README.md"])]),
 ]
 
 # The template must stay runnable: it is the documented on-ramp for a stranger
@@ -93,6 +96,10 @@ REQUIRED_CAVEATS = [
      "attribution of the competitive ratio to one-way trading"),
     ("tolstack/README.md", "known in the tolerance literature",
      "RSS non-conservativeness is not a new result"),
+    ("tolstack/README.md", "One cross-section perpendicular to the axes",
+     "the single-section scope of the position-tolerance model"),
+    ("tolstack/README.md", "sufficient but not necessary",
+     "the per-hole floating-fastener rule is not exact"),
 ]
 
 # Phrases that overclaim. Allowed only inside a blockquote (scoped attribution).

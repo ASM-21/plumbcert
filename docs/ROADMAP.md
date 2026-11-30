@@ -73,9 +73,13 @@ not. Fixing it means rationals, which means `Rat` from core or mathlib. Small,
 and it removes the only asterisk.
 
 **9. 2D tolerance stacks and geometric controls (tolstack).**
-The 1D case is done properly. 2D vector loops with position tolerances is the
-next honest step. Full ASME Y14.5 with MMC bonus tolerance and datum reference
-frames is a research programme, not a sprint, and should be described that way.
+The 1D case is done properly. *Partly done (Stage 1C):* position tolerances with
+MMC and RFS for pin-in-hole fits, fixed and floating fasteners, and patterns on
+one datum frame, with the virtual-condition check proved exact. Still open, in
+order of value: (a) the exact two-hole floating-fastener condition, where the
+holes trade margin, which needs rational coordinates; (b) 2D vector loops with
+angular contributions; (c) datum feature shift and composite frames. Full ASME
+Y14.5 is a research programme, not a sprint, and should be described that way.
 
 **10. Non-decimal unit conversions (dimcert).**
 `Rescale` covers SI prefix changes. Inches, Btu and non-decimal per-unit bases

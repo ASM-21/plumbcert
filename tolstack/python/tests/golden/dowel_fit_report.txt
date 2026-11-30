@@ -1,0 +1,5 @@
+Position fit report: dowel fit (all values in mm)
+  plate B clearance hole: [8.100, 8.150]  position dia 0.050 at MMC  VC 8.050
+  plate A dowel: [7.985, 8.000]  position dia 0.050 at MMC  VC 8.050
+  VC margin      : 0.000
+  assembly test  : PASS

@@ -2,19 +2,23 @@
 
     python -m tolstack examples/axial_gap.json
     python -m tolstack examples/axial_gap.json --lean out/Generated.lean
+    python -m tolstack examples/dowel_fit.json        # position fit (2D, MMC/RFS)
 
 Exit code is 1 when the worst-case check fails, so this drops straight into CI
-on a drawing change.
+on a drawing change. A JSON file with "type": "position_fit" is checked as a
+pin-in-hole position fit instead of a 1D stack.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
 from .io import load_stack, stack_to_lean
 from .model import mm, report
+from . import position
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -23,6 +27,10 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--lean", metavar="PATH", help="write a Lean module for this stack")
     p.add_argument("--quiet", action="store_true", help="verdict only")
     args = p.parse_args(argv)
+
+    data = json.loads(Path(args.stack).read_text())
+    if position.is_position_fit(data):
+        return _main_fit(position.parse_fit(data), args)
 
     s, lo, hi = load_stack(args.stack)
     ok = s.fits_within(lo, hi)
@@ -51,6 +59,25 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  infeasible      : component bands exceed the window by {mm(-budget)}")
         else:
             print(f"  budget left     : {mm(budget)} (window is wide enough; shift the nominal)")
+    return 0 if ok else 1
+
+
+def _main_fit(fit: position.Fit, args: argparse.Namespace) -> int:
+    ok = fit.ok()
+    if args.lean:
+        out = Path(args.lean)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(position.fit_to_lean(fit))
+        print(f"wrote {out}")
+    if args.quiet:
+        print("PASS" if ok else "FAIL")
+        return 0 if ok else 1
+    print(position.report(fit))
+    if not ok:
+        h, q = fit.interfering_pair()
+        print()
+        print(f"  interfering pair: hole {mm(h.size)} offset {mm(h.dx)}, pin {mm(q.size)} offset {mm(q.dx)}")
+        print(f"  short by        : {mm(-fit.margin)} of combined position tolerance")
     return 0 if ok else 1
 
 

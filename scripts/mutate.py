@@ -27,6 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TARGETS = [
     ("tolstack", "TolStack/Examples.lean"),
+    ("tolstack", "TolStack/PositionExamples.lean"),
     ("dimcert", "DimCert/Formulas.lean"),
     ("lyapcert", "LyapCert/Examples.lean"),
     ("carbonsched", "CarbonSched/Examples.lean"),
@@ -36,7 +37,8 @@ TARGETS = [
 # Constants known not to be pinned by any theorem, with the reason. A slack
 # constant is one with genuine margin: perturbing it leaves a true statement
 # because the claim was never tight there. Anything not on this list that
-# survives is a finding.
+# survives is a finding. Keys are `project:line` for each project's first
+# target (kept for compatibility) and `project:file:line` for any other target.
 EXPECTED_SURVIVORS: dict[str, str] = {
     # Design-window bounds in tolstack/TolStack/Examples.lean. These are the
     # customer's requirement, not a derived quantity: the stack reaches
@@ -124,8 +126,10 @@ def main() -> int:
             path.write_text(original)
 
         total += len(chosen)
-        unexpected = [(l, t) for l, t in alive
-                      if f"{project}:{l}" not in EXPECTED_SURVIVORS]
+        first = next(r for p, r in TARGETS if p == project) == rel
+        def key(l: int) -> str:
+            return f"{project}:{l}" if first else f"{project}:{rel}:{l}"
+        unexpected = [(l, t) for l, t in alive if key(l) not in EXPECTED_SURVIVORS]
         survived += len(unexpected)
         status = "all killed" if not alive else f"{len(alive)} survived"
         print(f"{project:12s} {len(chosen):3d}/{len(spots):3d} literals  {status}")

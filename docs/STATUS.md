@@ -32,9 +32,16 @@ statement enforced by a build guard, and two renames forced by collision
 evidence: `plumbline` is taken on PyPI, and `dimcheck` collided directly with an
 existing physics dimension checker in the same domain.
 
+**A second stage for tolstack.** Stage 1C adds 2D position tolerances with MMC
+and RFS for pin-in-hole fits (39 theorems): the virtual-condition check is
+proved to decide assembly exactly, the MMC bonus is proved to accept only more,
+and a concrete RFS rejection of a part that provably assembles is checked by
+the kernel. Mutation testing on its worked examples found one pair of unpinned
+witness coordinates, now fixed.
+
 ## What is genuinely done
 
-Five Lean developments, 262 theorems, no `sorry`, no axioms beyond the standard
+Five Lean developments, 301 theorems, no `sorry`, no axioms beyond the standard
 three, no dependencies including mathlib. Every checker is proved sound and
 constructively complete, so rejections return the counterexample. Every
 generated certificate is regenerated and diffed by the gate. Every quoted figure

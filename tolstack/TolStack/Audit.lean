@@ -91,5 +91,67 @@ namespace Audit
 #guard_msgs in
 #print axioms TolStack.Examples.axialGap_worst_build
 
+/-! ### Stage 1C: position tolerances -/
+
+/-- info: 'TolStack.Position.nsq_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Position.nsq_sub_le
+
+/-- info: 'TolStack.Position.Feature.mmc_accepts_of_rfs_accepts' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Position.Feature.mmc_accepts_of_rfs_accepts
+
+/-- info: 'TolStack.Position.Fit.assembles_of_ok' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Position.Fit.assembles_of_ok
+
+/-- info: 'TolStack.Position.Fit.exists_interference_of_not_ok' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Position.Fit.exists_interference_of_not_ok
+
+/-- info: 'TolStack.Position.Fit.ok_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Position.Fit.ok_iff
+
+/-- info: 'TolStack.Position.Fit.ok_of_tighter' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Position.Fit.ok_of_tighter
+
+/-- info: 'TolStack.Position.Pattern.assembles_of_ok' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Position.Pattern.assembles_of_ok
+
+/-- info: 'TolStack.Position.Pattern.exists_interference_of_not_ok' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Position.Pattern.exists_interference_of_not_ok
+
+/-- info: 'TolStack.Position.floating_assembles_of_ok' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Position.floating_assembles_of_ok
+
+/-- info: 'TolStack.Position.floating_all_assemble' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Position.floating_all_assemble
+
+/-- info: 'TolStack.PositionExamples.dowelFit_assembles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.PositionExamples.dowelFit_assembles
+
+/-- info: 'TolStack.PositionExamples.dowelFit_is_tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.PositionExamples.dowelFit_is_tight
+
+/-- info: 'TolStack.PositionExamples.rfs_rejects_assembling_part' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.PositionExamples.rfs_rejects_assembling_part
+
+/-- info: 'TolStack.PositionExamples.plateJoint_assembles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.PositionExamples.plateJoint_assembles
+
+/-- info: 'TolStack.PositionExamples.bolted_assembles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.PositionExamples.bolted_assembles
+
 end Audit
 end TolStack
