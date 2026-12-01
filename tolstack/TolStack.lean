@@ -4,3 +4,6 @@ import TolStack.Design
 import TolStack.Examples
 import TolStack.Position
 import TolStack.PositionExamples
+import TolStack.Float
+import TolStack.Datum
+import TolStack.DatumExamples

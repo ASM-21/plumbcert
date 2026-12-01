@@ -153,5 +153,111 @@ namespace Audit
 #guard_msgs in
 #print axioms TolStack.PositionExamples.bolted_assembles
 
+/-! ### Stage 1D: floating parts, datum feature shift, composite frames -/
+
+/-- info: 'TolStack.Float.meet2_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Float.meet2_iff
+
+/-- info: 'TolStack.Float.FloatFit.passes_iff_ok' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Float.FloatFit.passes_iff_ok
+
+/-- info: 'TolStack.Float.FloatFit.ok_of_okPerHole' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Float.FloatFit.ok_of_okPerHole
+
+/-- info: 'TolStack.Float.lower2_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Float.lower2_iff
+
+/-- info: 'TolStack.Float.pattern_assembles_of_group' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Float.pattern_assembles_of_group
+
+/-- info: 'TolStack.Float.Mate2.assembles_of_ok' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Float.Mate2.assembles_of_ok
+
+/-- info: 'TolStack.Float.Mate2.exists_blocked_of_not_ok' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Float.Mate2.exists_blocked_of_not_ok
+
+/-- info: 'TolStack.Float.FloatPattern2.aligns_iff_ok' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Float.FloatPattern2.aligns_iff_ok
+
+/-- info: 'TolStack.Datum.dfs_of_accepts' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Datum.dfs_of_accepts
+
+/-- info: 'TolStack.Datum.dfs_single_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Datum.dfs_single_iff
+
+/-- info: 'TolStack.Datum.dfs_spacing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Datum.dfs_spacing
+
+/-- info: 'TolStack.Datum.datum_pattern_assembles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Datum.datum_pattern_assembles
+
+/-- info: 'TolStack.Datum.DatumJoint.assembles_iff_ok' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Datum.DatumJoint.assembles_iff_ok
+
+/-- info: 'TolStack.Datum.Composite.accepts2_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Datum.Composite.accepts2_iff
+
+/-- info: 'TolStack.Datum.CompositeMate.assembles_iff_ok' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Datum.CompositeMate.assembles_iff_ok
+
+/-- info: 'TolStack.Datum.CompositeMate.ok_upper_independent' does not depend on any axioms -/
+#guard_msgs in
+#print axioms TolStack.Datum.CompositeMate.ok_upper_independent
+
+/-- info: 'TolStack.DatumExamples.m10_passes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.DatumExamples.m10_passes
+
+/-- info: 'TolStack.DatumExamples.m10_is_tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.DatumExamples.m10_is_tight
+
+/-- info: 'TolStack.DatumExamples.m8Joint_aligns' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.DatumExamples.m8Joint_aligns
+
+/-- info: 'TolStack.DatumExamples.m8Joint_is_tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.DatumExamples.m8Joint_is_tight
+
+/-- info: 'TolStack.DatumExamples.cover_assembles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.DatumExamples.cover_assembles
+
+/-- info: 'TolStack.DatumExamples.cover_is_tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.DatumExamples.cover_is_tight
+
+/-- info: 'TolStack.DatumExamples.flange_dfs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.DatumExamples.flange_dfs
+
+/-- info: 'TolStack.DatumExamples.flange_shift_is_shared' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.DatumExamples.flange_shift_is_shared
+
+/-- info: 'TolStack.DatumExamples.flangeJoint_assembles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.DatumExamples.flangeJoint_assembles
+
+/-- info: 'TolStack.DatumExamples.flangeJoint_is_tight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.DatumExamples.flangeJoint_is_tight
+
 end Audit
 end TolStack
