@@ -73,9 +73,10 @@ rather than adopted silently.
   for pin-in-hole fits, floating fasteners and floating parts, datum feature
   shift on a single datum feature, and composite frames, in a single
   cross-section with perfect circles: no orientation through depth, projected
-  zones, form error, or LMC. Floating parts translate only and never rotate.
-  The exact conditions are for two features; for larger patterns the checks are
-  sufficient but not necessary. No full datum reference frames, no 2D vector
+  zones, form error, or LMC. Floating parts may slide and turn.
+  The exact conditions are for two features, where turning is proved never to
+  change a verdict; for larger patterns the checks are sufficient but not
+  necessary, and a proved three-pin example shows a turn can rescue a fit. No full datum reference frames, no 2D vector
   loops or angular contributions. Full ASME Y14.5 is a research programme, not a
   sprint.
 - **carbonsched.** One load, one machine. Multiple loads competing for slot

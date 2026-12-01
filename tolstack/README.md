@@ -44,7 +44,7 @@ axiom footprint with `#guard_msgs`.
 | The worked example's limits are 0.320 to 0.590 mm and it passes a 0.250 to 0.600 mm window | `Examples.axialGap_bounds`, `Examples.axialGap_in_window` |
 
 Those were 55 theorems and 43 definitions at Stage 1(A); the whole project,
-including Stages 1C and 1D below, is now 166 theorems. No dependencies. Not even
+including Stages 1C, 1D and 1E below, is now 188 theorems. No dependencies. Not even
 mathlib.
 
 ## Stage 1C: position tolerances (2D, MMC and RFS)
@@ -159,15 +159,63 @@ scaled by that denominator before testing (`Float.assembles_place_iff`). The
 witnesses are explicit, so every existence claim comes with the placement the
 kernel checked.
 
-**What it does not model.** Placements are translation only: a floating part may
-slide but not rotate. For the two-feature exact results this costs nothing in the
-blocking direction, since the blocking parts the checker names are displaced
-along the line through both features, where a rotation cannot help; that remark
-is an argument, not a Lean theorem. Datum references are one feature of size
+**What it does not model.** Placements are translation only in this stage: a
+floating part may slide but not rotate. Stage 1E below removes that limit for
+the two-feature results and shows where it still matters. Datum references are one feature of size
 each (a bore on a boss), with the datum simulator at a fixed MMB size; no
 datum reference frame built from a plane and two features, and no secondary or
 tertiary datum shift. Every Stage 1C scope limit still applies: one
 cross-section, perfect circles, no LMC.
+
+## Stage 1E: floating parts that turn
+
+A real floating part can rotate as well as slide. Stage 1E proves that for every
+two-feature result above, rotation changes no verdict, and gives a kernel-checked
+three-feature part that only goes together after a turn.
+
+| Claim | Theorem |
+|---|---|
+| A two-hole part on a two-pin part: exact under any slide and any turn | `Rigid.Mate2.rigid_iff` |
+| Two floating bolts between floating plates: exact with plate B free to turn | `Rigid.FloatPattern2.rigid_iff` |
+| A datum-located joint: exact with part B free to turn on its datum | `Rigid.DatumJoint.rigid_iff` |
+| Composite frames on floating parts: exact under rotation, upper segment still irrelevant | `Rigid.CompositeMate.rigid_iff` |
+| A rational rotation keeps every distance | `Rigid.Rot.nsq_apply` |
+| Any translation fit is a rotation fit | `Rigid.rotAssembled_of_trans` |
+| A three-pin part fits after a 1.15° turn and by no slide at all | `RotationExample.rotation_rescues` |
+
+**Why two features cannot be rescued.** A rigid placement keeps the distance
+between the part's own two features. The blocking parts the checker names have
+their holes spread and their pins pulled together along the line through both
+features, so the two spacings differ by more than the two clearances allow, and
+no placement of any kind closes that (`Rigid.gap`). This needs the features to
+be farther apart than the pins are allowed to wander, which any real pattern is:
+the theorems take it as a hypothesis, `L` at least the pins' summed position
+tolerance, and the tool prints the figure next to a failing verdict.
+
+**How rotation is represented.** For two features a rigid placement is given by
+where the two features land, at any rational points that keep their spacing, so
+every angle is covered, rational or not. For larger patterns a rotation is a
+Pythagorean triple `(a, b, c)`, cosine `a/c` and sine `b/c`; those angles are
+dense, and the example only needs one.
+
+**Where rotation does matter.** Three Ø6.010 holes at true position on a right
+angle with 10.001 mm legs; three Ø6.000 pins, pin 1 at true position, pins 2 and
+3 each 0.200 off sideways in the same rotational sense, inside a Ø0.401 position
+tolerance. Pin 1 holds any slide to within 0.005, and pin 2 is then 0.200 out.
+Turned by the angle with cosine 19998/20002, every pin lands exactly on its
+hole. So for three or more features the Stage 1D any-size checks remain
+sufficient conditions, and the translation-only model is conservative.
+
+```bash
+cd python && python3 -m tolstack ../examples/cover_composite.json
+```
+```
+  exact check                 : PASS
+  with rotation               : PASS
+```
+
+A failing two-feature joint prints the spacing its verdict needs, for example
+`with rotation : FAIL (features at least 0.211 apart)`.
 
 ## Prior art: first formalization, long-known result
 
@@ -194,9 +242,10 @@ was worth anything:
   correct about the chain it was given.
 - **The stack itself is 1D.** Stages 1C and 1D add position tolerances with
   MMC and RFS, floating fasteners and parts, datum feature shift on a single
-  datum feature, and composite frames, but there are still no 2D vector loops,
-  no angular contributions, no rotation of floating parts, no LMC, and no full
-  datum reference frames.
+  datum feature, and composite frames, and Stage 1E lets floating parts turn,
+  but there are still no 2D vector loops, no angular contributions, no exact
+  condition for patterns of three or more features, no LMC, and no full datum
+  reference frames.
   ASME Y14.5 proper is a much larger effort and is deliberately out of scope.
 - **The RSS test is spread-only.** It compares RSS spread to window width and
   ignores where nominal sits, matching common practice. Its unsoundness is
@@ -237,6 +286,8 @@ TolStack/PositionExamples.lean  worked dowel fit, RFS counterexample, bolt patte
 TolStack/Float.lean      floating fasteners and floating parts, exact two-feature conditions
 TolStack/Datum.lean      datum feature shift, datum-located joints, composite frames
 TolStack/DatumExamples.lean  worked M10 joint, cover on dowels, flange on pilot
+TolStack/Rigid.lean      rotation of floating parts: two-feature results exact under any turn
+TolStack/RigidExamples.lean  three-pin part that fits only after a turn
 TolStack/Audit.lean      axiom footprint gate (CI)
 python/tolstack/         same model as a working tool, plus JSON -> Lean codegen
 python/tests/            parity tests against the proved numbers, property tests
@@ -287,9 +338,9 @@ between "move the nominal" and "you need tighter parts".
 
 ## Next
 
-For geometric tolerancing, in order of value: rotation of floating parts, 2D
-vector loops with angular contributions, and the exact condition for patterns of
-three or more features. See [../docs/ROADMAP.md](../docs/ROADMAP.md), item 9.
+For geometric tolerancing, in order of value: the exact condition for patterns
+of three or more features, now that rotation is known to matter there; 2D vector
+loops with angular contributions; and full datum reference frames. See [../docs/ROADMAP.md](../docs/ROADMAP.md), item 9.
 
 Across the wider brief: Stage 1(B) is the dimensional-consistency checker, which reuses this
 same shape: a decidable predicate, a soundness theorem, a Python companion.

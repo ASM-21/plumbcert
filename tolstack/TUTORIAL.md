@@ -108,6 +108,7 @@ Composite mating report: cover on two dowels (all values in mm)
   pair 2 lower-segment margin : 0.000
   upper-segment margins       : -0.900, -0.900 (do not affect assembly)
   exact check                 : PASS
+  with rotation               : PASS
 ```
 
 Checked naively against the upper segment, each pair would fail by 0.900. The
@@ -165,6 +166,7 @@ Datum joint report: flange on pilot (all values in mm)
   combined                : 0.000
   pattern fit alone       : FAIL
   exact check             : PASS
+  with rotation           : PASS
 ```
 
 The bore and the boss have 0.020 of clearance at MMB. However the flange rattles
@@ -174,10 +176,31 @@ the stud's position tolerance by one micrometre and the tool names a blocking
 build: bore and boss both at MMB so there is no shift to use, the hole and the
 stud displaced in opposite directions.
 
+## 4. Letting the part turn
+
+The `with rotation` line is Stage 1E. A floating part can rotate as well as
+slide, and for every two-feature joint above that changes nothing: a pass stays
+a pass, and the blocking parts stay blocked however the part is turned
+(`Rigid.Mate2.rigid_iff` and its siblings). Raise the stud's tolerance by a
+micrometre again and the line reads
+
+```
+  with rotation           : FAIL (features at least 0.211 apart)
+```
+
+The figure is the theorem's hypothesis: the stud must sit farther from the
+datum axis than it is allowed to wander. Any real flange meets it.
+
+Three features are different. `RotationExample.rotation_rescues` is a three-pin
+part, every pin inside its Ø0.401 position tolerance, that goes into its holes
+after a 1.15° turn and cannot be placed by any slide. So for patterns of three
+or more features the tool's any-size checks stay sufficient conditions, and a
+slide-only verdict can be pessimistic.
+
 ## What the proofs do not cover
 
-Placements are translation only. A floating part may slide but not rotate, and
-that is the main modelling gap at this stage. Datum references are one feature
+Placements are translation only in the Stage 1D theorems, and rotation is
+covered exactly only for two features (Stage 1E). Datum references are one feature
 of size each, with no plane-and-two-features reference frame and no secondary
 datum shift. One cross-section, perfect circles, no LMC. The exact results are
 for two features; for patterns of any size the theorems are sufficient

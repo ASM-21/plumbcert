@@ -40,6 +40,7 @@ from tolstack.joints import (
     mate_placement,
     meet2,
     parse_joint,
+    report_joint,
     plate_placement,
     spacing_ok,
 )
@@ -412,3 +413,68 @@ class TestGeneratedLeanCompiles(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRotation(unittest.TestCase):
+    """Stage 1E, TolStack/Rigid.lean and TolStack/RigidExamples.lean."""
+
+    @staticmethod
+    def _triples(n: int):
+        """Rational rotations (a, b, c), a^2 + b^2 = c^2, from Euclid's formula, all quadrants."""
+        out = []
+        for m in range(1, n):
+            for k in range(0, m):
+                a, b, c = m * m - k * k, 2 * m * k, m * m + k * k
+                for sa, sb in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+                    out.append((sa * a, sb * b, c))
+                    out.append((sb * b, sa * a, c))
+        return out
+
+    def test_blocked_mate_stays_blocked_when_turned(self) -> None:
+        # Search over turns and a translation grid, independent of the gap lemma.
+        rng = random.Random(41)
+        rots = self._triples(8)
+        n = 0
+        while n < 40:
+            m = TestMate2AndComposite._random_mate(None, rng)  # type: ignore[arg-type]
+            if m.ok():
+                continue
+            h1, p1, h2, p2 = m.blocking_parts()
+            L = m.fit1.pin.tol + m.fit2.pin.tol + rng.randint(0, 3000)
+            holes = [(Fraction(h1.dx), Fraction(h1.dy)), (Fraction(L + h2.dx), Fraction(h2.dy))]
+            pins = [(Fraction(p1.dx), Fraction(p1.dy)), (Fraction(L + p2.dx), Fraction(p2.dy))]
+            radii = [h1.size - p1.size, h2.size - p2.size]
+            if min(radii) < 0:
+                continue  # a size failure blocks outright; nothing to turn
+            n += 1
+            for a, b, c in rots:
+                turned = [(Fraction(a * x - b * y, c), Fraction(b * x + a * y, c)) for x, y in pins]
+                # pin 1 must sit within r1 of hole 1, so the translation is near that offset
+                t0 = (holes[0][0] - turned[0][0], holes[0][1] - turned[0][1])
+                for dx in range(-radii[0], radii[0] + 1, max(1, radii[0] // 4)):
+                    for dy in range(-radii[0], radii[0] + 1, max(1, radii[0] // 4)):
+                        t = (t0[0] + dx, t0[1] + dy)
+                        fits = all(in_disk((q[0] + t[0], q[1] + t[1]), hc, r)
+                                   for q, hc, r in zip(turned, holes, radii))
+                        self.assertFalse(fits)
+
+    def test_rotation_example_parity(self) -> None:
+        a, b, c = 19998, 400, 20002
+        self.assertEqual(a * a + b * b, c * c)
+        sites = [((0, 0), (0, 0)), ((20002, 0), (-4, -400)), ((0, 20002), (400, -4))]
+        pin_f = Feature("pin", 5990, 6000, 401)
+        for (x, y), (dx, dy) in sites:
+            self.assertTrue(pin_f.accepts(Part(6000, dx, dy)))
+            u, v = x + dx, y + dy
+            self.assertEqual((a * u - b * v, b * u + a * v), (c * x, c * y))
+        self.assertFalse(replace(pin_f, tol=400).accepts(Part(6000, -4, -400)))
+        # Translation alone: t within 10 of each (hole - pin) offset; sites 1 and 2 already disagree.
+        self.assertIsNone(meet2((0, 0), 10, (4, 400), 10))
+
+    def test_report_names_the_rotation_condition(self) -> None:
+        data = json.loads((EX / "flange_datum.json").read_text())
+        data["pin"]["tol"] += 1
+        out = report_joint(parse_joint(data))
+        self.assertIn("with rotation           : FAIL (features at least 0.211 apart)", out)
+        ok = report_joint(load_joint(EX / "cover_composite.json"))
+        self.assertIn("with rotation               : PASS", ok)

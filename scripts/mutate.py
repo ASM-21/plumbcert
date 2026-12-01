@@ -29,6 +29,7 @@ TARGETS = [
     ("tolstack", "TolStack/Examples.lean"),
     ("tolstack", "TolStack/PositionExamples.lean"),
     ("tolstack", "TolStack/DatumExamples.lean"),
+    ("tolstack", "TolStack/RigidExamples.lean"),
     ("dimcert", "DimCert/Formulas.lean"),
     ("lyapcert", "LyapCert/Examples.lean"),
     ("carbonsched", "CarbonSched/Examples.lean"),
@@ -59,6 +60,12 @@ EXPECTED_SURVIVORS: dict[str, str] = {
     # That is the claim a reader should rely on.
     "tolstack:68": "existential over a window strictly inside [320, 590]; "
                    "tightness is carried by axialGap_interval_is_exact",
+    # tolstack/TolStack/RigidExamples.lean, `turned_fits`: the translation after
+    # the turn. The holes have 0.010 of clearance, so a small extra slide still
+    # fits and the zero translation has real slack. The exact landing is pinned
+    # by `turned_exact`, which has no translation in it.
+    "tolstack:TolStack/RigidExamples.lean:58": "slide inside the clearance after the turn; "
+                   "the exact landing is pinned by turned_exact",
 }
 
 

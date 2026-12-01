@@ -259,5 +259,37 @@ namespace Audit
 #guard_msgs in
 #print axioms TolStack.DatumExamples.flangeJoint_is_tight
 
+/-- info: 'TolStack.Rigid.gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Rigid.gap
+
+/-- info: 'TolStack.Rigid.Mate2.rigid_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Rigid.Mate2.rigid_iff
+
+/-- info: 'TolStack.Rigid.FloatPattern2.rigid_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Rigid.FloatPattern2.rigid_iff
+
+/-- info: 'TolStack.Rigid.DatumJoint.rigid_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Rigid.DatumJoint.rigid_iff
+
+/-- info: 'TolStack.Rigid.CompositeMate.rigid_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Rigid.CompositeMate.rigid_iff
+
+/-- info: 'TolStack.Rigid.Rot.nsq_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Rigid.Rot.nsq_apply
+
+/-- info: 'TolStack.Rigid.rotAssembled_of_trans' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms TolStack.Rigid.rotAssembled_of_trans
+
+/-- info: 'TolStack.RotationExample.rotation_rescues' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.RotationExample.rotation_rescues
+
 end Audit
 end TolStack

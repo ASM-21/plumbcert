@@ -7,3 +7,5 @@ import TolStack.PositionExamples
 import TolStack.Float
 import TolStack.Datum
 import TolStack.DatumExamples
+import TolStack.Rigid
+import TolStack.RigidExamples

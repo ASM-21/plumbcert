@@ -313,6 +313,16 @@ def _blocking(rows: list[tuple[str, Part]]) -> list[str]:
     return out
 
 
+def _rotation(ok: bool, need: int) -> str:
+    """Stage 1E: a turn never changes a two-feature verdict. A pass stays a pass
+    outright; a fail stays a fail once the features are farther apart (centre to
+    centre) than the diametral tolerance `need` lets the blocking part wander,
+    which is `need / 2`. Mirrors the hypotheses of the `rigid_iff` theorems."""
+    if ok:
+        return "PASS"
+    return f"FAIL (features at least {mm((need + 1) // 2)} apart)"
+
+
 def report_float_fit(ff: FloatFit) -> str:
     lines = [
         f"Floating fastener report: {ff.name} (all values in mm)",
@@ -337,6 +347,7 @@ def report_composite_mate(m: CompositeMate) -> str:
         f"  pair 2 lower-segment margin : {mm(lm.fit2.margin)}",
         f"  upper-segment margins       : {mm(um.fit1.margin)}, {mm(um.fit2.margin)} (do not affect assembly)",
         f"  exact check                 : {_verdict(m.ok())}",
+        f"  with rotation               : {_rotation(m.ok(), m.pin1.frtz + m.pin2.frtz)}",
     ]
     if not m.ok():
         h1, p1, h2, p2 = lm.blocking_parts()
@@ -353,6 +364,7 @@ def report_datum_joint(j: DatumJoint) -> str:
         f"  combined                : {mm(j.fit.margin + j.datum_a.mmb - j.datum_b.mmb)}",
         f"  pattern fit alone       : {_verdict(j.fit.ok())}",
         f"  exact check             : {_verdict(j.ok())}",
+        f"  with rotation           : {_rotation(j.ok(), j.datum_b.mmb - j.datum_b.hi + j.fit.pin.tol)}",
     ]
     if not j.ok():
         dsa, dsb, h, p = j.blocking_parts()

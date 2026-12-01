@@ -110,12 +110,14 @@ REQUIRED_CAVEATS = [
      "the single-section scope of the position-tolerance model"),
     ("tolstack/README.md", "sufficient but not necessary",
      "the per-hole floating-fastener rule is not exact"),
-    ("tolstack/README.md", "Placements are translation only",
+    ("tolstack/README.md", "Placements are translation only in this stage",
      "floating parts never rotate in the Stage 1D model"),
+    ("tolstack/README.md", "the Stage 1D any-size checks remain\nsufficient conditions",
+     "rotation exactness is claimed for two features only"),
     ("tolstack/README.md", "The any-size pattern\nresults are sufficient only",
      "exactness is claimed for two features, not for larger patterns"),
-    ("tolstack/TUTORIAL.md", "Placements are translation only",
-     "the tutorial states the rotation gap"),
+    ("tolstack/TUTORIAL.md", "rotation is\ncovered exactly only for two features",
+     "the tutorial states the scope of the rotation results"),
 ]
 
 # Phrases that overclaim. Allowed only inside a blockquote (scoped attribution).
