@@ -50,5 +50,10 @@ echo "==> CLI on the worked example"
 echo "==> CLI on the worked position fit"
 (cd python && python3 -m tolstack ../examples/dowel_fit.json)
 
+echo "==> CLI on the Stage 1D joints (floating fastener, composite frames, datum shift)"
+for j in m10_float cover_composite flange_datum; do
+  (cd python && python3 -m tolstack --quiet "../examples/$j.json")
+done
+
 echo
 echo "ALL CHECKS PASSED"

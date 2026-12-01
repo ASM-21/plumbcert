@@ -70,11 +70,13 @@ rather than adopted silently.
   where a screening study is most likely to be wrong, and formalization does not
   help with it.**
 - **tolstack.** Stacks are 1D. Position tolerances with MMC or RFS are covered
-  for pin-in-hole fits on one shared datum frame, in a single cross-section with
-  perfect circles: no orientation through depth, projected zones, form error,
-  datum feature shift, LMC, or composite frames. The floating-fastener result is
-  the per-hole rule, which is sufficient but not necessary. No 2D vector loops
-  or angular contributions. Full ASME Y14.5 is a research programme, not a
+  for pin-in-hole fits, floating fasteners and floating parts, datum feature
+  shift on a single datum feature, and composite frames, in a single
+  cross-section with perfect circles: no orientation through depth, projected
+  zones, form error, or LMC. Floating parts translate only and never rotate.
+  The exact conditions are for two features; for larger patterns the checks are
+  sufficient but not necessary. No full datum reference frames, no 2D vector
+  loops or angular contributions. Full ASME Y14.5 is a research programme, not a
   sprint.
 - **carbonsched.** One load, one machine. Multiple loads competing for slot
   capacity is min-cost matching and needs an LP dual, which a threshold

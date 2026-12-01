@@ -1,0 +1,8 @@
+{
+  "type": "float_fit",
+  "name": "M10 through two plates",
+  "units": "um",
+  "fastener_max": 10000,
+  "hole_a": {"label": "plate A M10 clearance hole", "lo": 11000, "hi": 11200, "tol": 1400},
+  "hole_b": {"label": "plate B M10 clearance hole", "lo": 11000, "hi": 11200, "tol": 600}
+}

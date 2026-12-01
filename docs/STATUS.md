@@ -39,9 +39,22 @@ and a concrete RFS rejection of a part that provably assembles is checked by
 the kernel. Mutation testing on its worked examples found one pair of unpinned
 witness coordinates, now fixed.
 
+**A third stage for tolstack.** Stage 1D (69 theorems) makes parts float. The
+exact two-hole floating-fastener condition, where the holes trade margin, is
+proved, along with two floating bolts between floating plates, a floating
+two-hole part on a floating two-pin part, datum feature shift on a single datum
+feature, and composite position frames, where the upper segment is proved not
+to affect a floating assembly at all. Each exact result is proved in both
+directions and returns the blocking parts when it rejects. A full mutation pass
+on the worked examples found two unpinned literals in a rejected inspection
+pair; the example was rebuilt on a 0.120/0.121 boundary and all 77 literals are
+now pinned. The JSON-to-Lean generator had a layout bug that only the new
+round-trip tests caught: certificates for the new joint types did not parse.
+Placements are translation only, and that is the main remaining gap.
+
 ## What is genuinely done
 
-Five Lean developments, 301 theorems, no `sorry`, no axioms beyond the standard
+Five Lean developments, 370 theorems, no `sorry`, no axioms beyond the standard
 three, no dependencies including mathlib. Every checker is proved sound and
 constructively complete, so rejections return the counterexample. Every
 generated certificate is regenerated and diffed by the gate. Every quoted figure

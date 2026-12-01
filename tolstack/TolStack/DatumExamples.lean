@@ -123,15 +123,21 @@ theorem cover_is_tight :
 
 /-- Inspection: both holes 0.300 off true position the same way pass; the same
 displacements in opposite directions fail the lower segment, though each hole
-alone is well inside the upper zone. -/
+alone is well inside the upper zone. At MMC the two lower zones are Ø0.060 each,
+so the holes may sit at most 0.120 apart relative to each other: exactly 0.120
+passes and 0.121 fails. Every part is built from `coverShifted1`, so each
+literal here is pinned by one of these four verdicts. -/
 def coverShifted1 : Part := ⟨6100, 300, 0⟩
-def coverShifted2 : Part := ⟨6100, 300, 60⟩
-def coverSplit1 : Part := ⟨6100, 300, 0⟩
-def coverSplit2 : Part := ⟨6100, -300, 0⟩
+def coverShifted2 : Part := { coverShifted1 with dy := 60 }
+def coverSplit : Part := { coverShifted1 with dx := -300 }
+def coverEdge : Part := { coverShifted1 with dx := 180 }
+def coverPastEdge : Part := { coverShifted1 with dx := 179 }
 
 theorem cover_inspection :
     Composite.accepts2 cover.hole1 cover.hole2 coverShifted1 coverShifted2 = true
-    ∧ Composite.accepts2 cover.hole1 cover.hole2 coverSplit1 coverSplit2 = false := by decide
+    ∧ Composite.accepts2 cover.hole1 cover.hole2 coverShifted1 coverSplit = false
+    ∧ Composite.accepts2 cover.hole1 cover.hole2 coverShifted1 coverEdge = true
+    ∧ Composite.accepts2 cover.hole1 cover.hole2 coverShifted1 coverPastEdge = false := by decide
 
 /-! ## 4. Datum feature shift on a flange
 

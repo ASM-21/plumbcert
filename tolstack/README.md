@@ -44,7 +44,8 @@ axiom footprint with `#guard_msgs`.
 | The worked example's limits are 0.320 to 0.590 mm and it passes a 0.250 to 0.600 mm window | `Examples.axialGap_bounds`, `Examples.axialGap_in_window` |
 
 Those were 55 theorems and 43 definitions at Stage 1(A); the whole project,
-including Stage 1C below, is now 97 theorems. No dependencies. Not even mathlib.
+including Stages 1C and 1D below, is now 166 theorems. No dependencies. Not even
+mathlib.
 
 ## Stage 1C: position tolerances (2D, MMC and RFS)
 
@@ -95,11 +96,78 @@ literature search was run for this stage.
 **What it does not model.** One cross-section perpendicular to the axes, with
 perfect circles. The result applies at every cross-section of a real joint only
 if each section of each part conforms on its own, so orientation through the
-depth, projected tolerance zones, form error and datum feature shift are not
-modeled. The floating-fastener result is the per-hole rule, which is sufficient
-but not necessary: two holes can trade margin against each other, and proving
-that exactly needs rational coordinates. No LMC, no composite or pattern-locating
-frames, no datum reference frame beyond "both features share one".
+depth, projected tolerance zones and form error are not modeled. The
+floating-fastener result in this stage is the per-hole rule, which is sufficient
+but not necessary: two holes can trade margin against each other. Stage 1D below
+proves the exact condition, along with datum feature shift and composite frames.
+No LMC.
+
+## Stage 1D: floating parts, datum feature shift, composite frames
+
+Stage 1C fixed every part to one shared datum frame. Real joints float: a bolt
+finds its own way through two clearance holes, a plate shifts on its bolts until
+it seats, a part located by an oversized bore rattles on its pilot before the
+pattern engages. Each of those freedoms changes which designs assemble, and the
+textbook rules for them are conservative. This stage proves the exact
+conditions. [TUTORIAL.md](TUTORIAL.md) walks through all three worked examples
+from the command line and in Lean.
+
+```bash
+cd python && python3 -m tolstack ../examples/m10_float.json
+```
+```
+Floating fastener report: M10 through two plates (all values in mm)
+  fastener max size : 10.000
+  plate A M10 clearance hole: [11.000, 11.200]  pos dia 1.400  VC 9.600
+  plate B M10 clearance hole: [11.000, 11.200]  pos dia 0.600  VC 10.400
+  combined slack    : 0.000
+  per-hole rule     : FAIL
+  exact check       : PASS
+```
+The per-hole rule rejects this design because plate A's hole has a virtual
+condition below the bolt. The bolt is not at true position, though: it floats,
+and plate B's hole has exactly the 0.400 of spare room plate A's needs.
+
+| Claim | Theorem |
+| --- | --- |
+| Two closed disks share a point exactly when their centres are no farther apart than the sum of the radii, with the shared point given explicitly and rationally | `Float.meet2_iff` |
+| One floating fastener passes every conforming pair of holes exactly when it clears each hole's smallest size and the two holes' spare virtual condition sums to at least zero | `FloatFit.passes_iff_ok` |
+| The per-hole rule implies the exact one, and the worked M10 joint shows the converse fails | `FloatFit.ok_of_okPerHole`, `DatumExamples.m10_verdicts` |
+| Two plates joined by two floating bolts can be shifted into line for every conforming set of holes exactly when the two bolts' slacks sum to at least zero (each bolt still clearing each hole's smallest size): one bolt's spare room covers the other's shortfall | `FloatPattern2.aligns_iff_ok` |
+| Two parts that both float, a two-hole part on a two-pin part, assemble for every conforming pair exactly when each pin is no larger than its hole and the two virtual-condition margins sum to at least zero | `Mate2.assembles_of_ok`, `Mate2.exists_blocked_of_not_ok` |
+| A pattern of any size assembles when every fit's margin is at least zero, with the placement given explicitly | `Float.pattern_assembles_of_group` |
+| For a composite frame on floating parts, only the lower segment decides assembly: the upper segment cannot change the verdict, whatever it is | `CompositeMate.ok_upper_independent`, `CompositeMate.assembles_iff_ok` |
+| Two features under a composite frame pass the lower segment exactly when their axes are close enough to share one shift of the pattern | `Composite.accepts2_iff` |
+| Datum feature shift on a single feature is exactly an extra MMC-style bonus equal to the datum's departure from its MMB size | `Datum.dfs_single_iff` |
+| The shift is shared by the pattern: two holes can each pass alone and still be rejected together | `DatumExamples.flange_shift_is_shared` |
+| A part located by a datum bore on a datum boss, plus one located fit, assembles for every conforming pair exactly when the sizes clear and the fit's margin plus the datum clearance at MMB is at least zero | `DatumJoint.assembles_iff_ok` |
+| A datum-located pattern of any size assembles when the datums clear at MMB and every fit does, with the placement given explicitly | `Datum.datum_pattern_assembles` |
+| Every worked example sits at exactly zero margin: one more micrometre on any tolerance breaks it | `DatumExamples.*_is_tight` |
+
+**Exact versus sufficient.** The two-feature results are exact: the checker
+accepts a design if and only if every conforming set of parts goes together, and
+when it rejects, it names the conforming parts that do not. The any-size pattern
+results are sufficient only. With three or more features, whether the parts go
+together can depend on details the margins do not capture, and the exact
+condition is not attempted here.
+
+**How it stays in integers.** A floating part ends up at a rational position,
+the point where two zones meet, and that point is generally not a whole number
+of micrometres. Instead of introducing rationals, each placement is written as
+an integer numerator over a positive integer denominator, and the whole scene is
+scaled by that denominator before testing (`Float.assembles_place_iff`). The
+witnesses are explicit, so every existence claim comes with the placement the
+kernel checked.
+
+**What it does not model.** Placements are translation only: a floating part may
+slide but not rotate. For the two-feature exact results this costs nothing in the
+blocking direction, since the blocking parts the checker names are displaced
+along the line through both features, where a rotation cannot help; that remark
+is an argument, not a Lean theorem. Datum references are one feature of size
+each (a bore on a boss), with the datum simulator at a fixed MMB size; no
+datum reference frame built from a plane and two features, and no secondary or
+tertiary datum shift. Every Stage 1C scope limit still applies: one
+cross-section, perfect circles, no LMC.
 
 ## Prior art: first formalization, long-known result
 
@@ -124,9 +192,11 @@ was worth anything:
   definitions in `TolStack/Basic.lean`. It does not guarantee those definitions
   model your drawing. A stack chain that omits a contributor is still provably
   correct about the chain it was given.
-- **The stack itself is 1D.** Stage 1C adds position tolerances with MMC and
-  RFS for pin-in-hole fits, but there are still no 2D vector loops, no angular
-  contributions, no LMC, and no datum reference frames beyond a shared one.
+- **The stack itself is 1D.** Stages 1C and 1D add position tolerances with
+  MMC and RFS, floating fasteners and parts, datum feature shift on a single
+  datum feature, and composite frames, but there are still no 2D vector loops,
+  no angular contributions, no rotation of floating parts, no LMC, and no full
+  datum reference frames.
   ASME Y14.5 proper is a much larger effort and is deliberately out of scope.
 - **The RSS test is spread-only.** It compares RSS spread to window width and
   ignores where nominal sits, matching common practice. Its unsoundness is
@@ -164,11 +234,16 @@ TolStack/Design.lean     slack, tolerance budget, refinement monotonicity
 TolStack/Examples.lean   worked axial stack, report renderer
 TolStack/Position.lean   2D position tolerances, MMC/RFS, fixed and floating fasteners
 TolStack/PositionExamples.lean  worked dowel fit, RFS counterexample, bolt pattern
+TolStack/Float.lean      floating fasteners and floating parts, exact two-feature conditions
+TolStack/Datum.lean      datum feature shift, datum-located joints, composite frames
+TolStack/DatumExamples.lean  worked M10 joint, cover on dowels, flange on pilot
 TolStack/Audit.lean      axiom footprint gate (CI)
 python/tolstack/         same model as a working tool, plus JSON -> Lean codegen
 python/tests/            parity tests against the proved numbers, property tests
 examples/axial_gap.json  the worked example
 examples/dowel_fit.json  the worked position fit
+examples/m10_float.json, cover_composite.json, flange_datum.json  Stage 1D joints
+TUTORIAL.md              step-by-step walk through the Stage 1D examples
 scripts/verify.sh        everything above, in one command
 ```
 
@@ -212,7 +287,11 @@ between "move the nominal" and "you need tighter parts".
 
 ## Next
 
-The brief's Stage 1(B) is the dimensional-consistency checker, which reuses this
+For geometric tolerancing, in order of value: rotation of floating parts, 2D
+vector loops with angular contributions, and the exact condition for patterns of
+three or more features. See [../docs/ROADMAP.md](../docs/ROADMAP.md), item 9.
+
+Across the wider brief: Stage 1(B) is the dimensional-consistency checker, which reuses this
 same shape: a decidable predicate, a soundness theorem, a Python companion.
 Stage 2 (Lyapunov envelope) is the first one that needs mathlib and an external
 library, and should not start until that library is confirmed to exist and

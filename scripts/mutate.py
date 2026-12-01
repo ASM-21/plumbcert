@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TARGETS = [
     ("tolstack", "TolStack/Examples.lean"),
     ("tolstack", "TolStack/PositionExamples.lean"),
+    ("tolstack", "TolStack/DatumExamples.lean"),
     ("dimcert", "DimCert/Formulas.lean"),
     ("lyapcert", "LyapCert/Examples.lean"),
     ("carbonsched", "CarbonSched/Examples.lean"),
