@@ -13,8 +13,9 @@ confirms every generated certificate is current with the solver that produced it
 and confirms the prose in these files still matches what the tools compute.
 
 > **Independence.** This is an independent personal project by Andrew Morrissey.
-> It is **not affiliated with, endorsed by, or produced on behalf of** PPL
-> Electric Utilities or any employer, and it uses only public and synthetic data.
+> This is independent personal work, done on my own time. It is **not connected to
+> my employer** and uses no employer data, information or resources. It uses only
+> public and synthetic data.
 > No non-public, internal, customer or client data appears anywhere in this
 > repository or its history. The example network is a synthetic five-bus teaching
 > case; see [NOTICE](NOTICE) for the provenance of every bundled input.
