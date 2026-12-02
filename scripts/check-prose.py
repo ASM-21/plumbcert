@@ -90,7 +90,11 @@ def check_template() -> list[str]:
 REQUIRED_CAVEATS = [
     ("README.md", "independent personal project",
      "employer independence statement"),
-    ("README.md", "not affiliated with",
+    ("README.md", "independent personal work, done on my own time",
+     "employer independence statement"),
+    ("README.md", "not connected to",
+     "employer independence statement"),
+    ("README.md", "uses no employer data, information or resources",
      "employer independence statement"),
     ("README.md", "DC screen is a screen, not an AC study",
      "the modelling-gap caveat for gridcert"),
