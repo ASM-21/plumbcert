@@ -2,3 +2,10 @@ import TolStack.Basic
 import TolStack.Analysis
 import TolStack.Design
 import TolStack.Examples
+import TolStack.Position
+import TolStack.PositionExamples
+import TolStack.Float
+import TolStack.Datum
+import TolStack.DatumExamples
+import TolStack.Rigid
+import TolStack.RigidExamples

@@ -1,0 +1,9 @@
+{
+  "type": "datum_joint",
+  "name": "flange on pilot",
+  "units": "um",
+  "datum_hole": {"label": "centre bore B", "lo": 20000, "hi": 20033, "mmb": 20000},
+  "datum_boss": {"label": "pilot boss", "lo": 19959, "hi": 19980, "mmb": 19980},
+  "hole": {"label": "flange bolt hole", "lo": 6600, "hi": 6700, "tol": 200},
+  "pin": {"label": "stud", "lo": 5988, "hi": 6000, "tol": 420}
+}

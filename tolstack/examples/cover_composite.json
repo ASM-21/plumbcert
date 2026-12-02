@@ -1,0 +1,9 @@
+{
+  "type": "composite_mate",
+  "name": "cover on two dowels",
+  "units": "um",
+  "hole1": {"label": "cover hole 1", "lo": 6100, "hi": 6150, "tol": 500, "frtz": 60},
+  "hole2": {"label": "cover hole 2", "lo": 6100, "hi": 6150, "tol": 500, "frtz": 60},
+  "pin1": {"label": "dowel 1", "lo": 5990, "hi": 6000, "tol": 500, "frtz": 40},
+  "pin2": {"label": "dowel 2", "lo": 5990, "hi": 6000, "tol": 500, "frtz": 40}
+}

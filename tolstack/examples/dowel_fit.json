@@ -1,0 +1,8 @@
+{
+  "type": "position_fit",
+  "name": "dowel fit",
+  "units": "um",
+  "description": "Pressed dowel in plate A entering a clearance hole in plate B. Both positioned to the same datum reference frame. Designed to zero virtual-condition margin.",
+  "hole": { "label": "plate B clearance hole", "lo": 8100, "hi": 8150, "tol": 50, "modifier": "MMC" },
+  "pin":  { "label": "plate A dowel", "lo": 7985, "hi": 8000, "tol": 50, "modifier": "MMC" }
+}

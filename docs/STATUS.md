@@ -32,9 +32,39 @@ statement enforced by a build guard, and two renames forced by collision
 evidence: `plumbline` is taken on PyPI, and `dimcheck` collided directly with an
 existing physics dimension checker in the same domain.
 
+**A second stage for tolstack.** Stage 1C adds 2D position tolerances with MMC
+and RFS for pin-in-hole fits (39 theorems): the virtual-condition check is
+proved to decide assembly exactly, the MMC bonus is proved to accept only more,
+and a concrete RFS rejection of a part that provably assembles is checked by
+the kernel. Mutation testing on its worked examples found one pair of unpinned
+witness coordinates, now fixed.
+
+**A third stage for tolstack.** Stage 1D (69 theorems) makes parts float. The
+exact two-hole floating-fastener condition, where the holes trade margin, is
+proved, along with two floating bolts between floating plates, a floating
+two-hole part on a floating two-pin part, datum feature shift on a single datum
+feature, and composite position frames, where the upper segment is proved not
+to affect a floating assembly at all. Each exact result is proved in both
+directions and returns the blocking parts when it rejects. A full mutation pass
+on the worked examples found two unpinned literals in a rejected inspection
+pair; the example was rebuilt on a 0.120/0.121 boundary and all 77 literals are
+now pinned. The JSON-to-Lean generator had a layout bug that only the new
+round-trip tests caught: certificates for the new joint types did not parse.
+Placements are translation only, and that is the main remaining gap.
+
+**A fourth stage for tolstack.** Stage 1E (22 theorems) lets floating parts
+turn. Every two-feature exact result from Stage 1D is proved to stay exact when
+the floating part may also rotate by any angle, because a rigid placement keeps
+the spacing the blocking parts were chosen to break. A kernel-checked three-pin
+part fits after a 1.15° turn and by no slide, so for larger patterns rotation
+does matter and the slide-only checks are conservative. A full mutation pass on
+the example pins 64 of 66 literals; the other two are the slide after the turn,
+which has real slack inside the clearance, and the exact landing is pinned by a
+separate theorem.
+
 ## What is genuinely done
 
-Five Lean developments, 262 theorems, no `sorry`, no axioms beyond the standard
+Five Lean developments, 392 theorems, no `sorry`, no axioms beyond the standard
 three, no dependencies including mathlib. Every checker is proved sound and
 constructively complete, so rejections return the counterexample. Every
 generated certificate is regenerated and diffed by the gate. Every quoted figure

@@ -38,6 +38,19 @@ NUMERIC_CHECKS = [
     ("tolstack axial gap limits", "tolstack", "tolstack",
      ["../examples/axial_gap.json"],
      [(r"worst-case     : \[([\d.]+), ([\d.]+)\]", ["tolstack/README.md"])]),
+    ("tolstack dowel fit virtual condition", "tolstack", "tolstack",
+     ["../examples/dowel_fit.json"],
+     [(r"plate A dowel: .* VC ([\d.]+)", ["tolstack/README.md"])]),
+    ("tolstack floating fastener virtual condition", "tolstack", "tolstack",
+     ["../examples/m10_float.json"],
+     [(r"plate A M10 clearance hole: .* VC ([\d.]+)", ["tolstack/README.md", "tolstack/TUTORIAL.md"])]),
+    ("tolstack composite upper-segment margin", "tolstack", "tolstack",
+     ["../examples/cover_composite.json"],
+     [(r"upper-segment margins\s+: (-[\d.]+),", ["tolstack/TUTORIAL.md"])]),
+    ("tolstack datum joint pattern-fit margin", "tolstack", "tolstack",
+     ["../examples/flange_datum.json"],
+     [(r"pattern fit VC margin\s+: (-[\d.]+)", ["tolstack/TUTORIAL.md"]),
+      (r"datum fit MMB clearance : ([\d.]+)", ["tolstack/TUTORIAL.md"])]),
 ]
 
 # The template must stay runnable: it is the documented on-ramp for a stranger
@@ -93,6 +106,18 @@ REQUIRED_CAVEATS = [
      "attribution of the competitive ratio to one-way trading"),
     ("tolstack/README.md", "known in the tolerance literature",
      "RSS non-conservativeness is not a new result"),
+    ("tolstack/README.md", "One cross-section perpendicular to the axes",
+     "the single-section scope of the position-tolerance model"),
+    ("tolstack/README.md", "sufficient but not necessary",
+     "the per-hole floating-fastener rule is not exact"),
+    ("tolstack/README.md", "Placements are translation only in this stage",
+     "floating parts never rotate in the Stage 1D model"),
+    ("tolstack/README.md", "the Stage 1D any-size checks remain\nsufficient conditions",
+     "rotation exactness is claimed for two features only"),
+    ("tolstack/README.md", "The any-size pattern\nresults are sufficient only",
+     "exactness is claimed for two features, not for larger patterns"),
+    ("tolstack/TUTORIAL.md", "rotation is\ncovered exactly only for two features",
+     "the tutorial states the scope of the rotation results"),
 ]
 
 # Phrases that overclaim. Allowed only inside a blockquote (scoped attribution).
@@ -108,6 +133,7 @@ def docs() -> list[Path]:
     out = [ROOT / "README.md"] + sorted((ROOT / "docs").glob("*.md"))
     out += [ROOT / p / "README.md" for p in
             ("tolstack", "dimcert", "lyapcert", "carbonsched", "gridcert")]
+    out += [ROOT / "tolstack" / "TUTORIAL.md"]
     return [p for p in out if p.exists()]
 
 

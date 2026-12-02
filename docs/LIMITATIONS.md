@@ -69,9 +69,16 @@ rather than adopted silently.
   than the box, a pass proves nothing about the dispatches left out. **This is
   where a screening study is most likely to be wrong, and formalization does not
   help with it.**
-- **tolstack.** 1D only. No datum reference frames, no MMC/LMC bonus tolerance, no
-  geometric controls, no angular contributions. Full ASME Y14.5 is a research
-  programme, not a sprint.
+- **tolstack.** Stacks are 1D. Position tolerances with MMC or RFS are covered
+  for pin-in-hole fits, floating fasteners and floating parts, datum feature
+  shift on a single datum feature, and composite frames, in a single
+  cross-section with perfect circles: no orientation through depth, projected
+  zones, form error, or LMC. Floating parts may slide and turn.
+  The exact conditions are for two features, where turning is proved never to
+  change a verdict; for larger patterns the checks are sufficient but not
+  necessary, and a proved three-pin example shows a turn can rescue a fit. No full datum reference frames, no 2D vector
+  loops or angular contributions. Full ASME Y14.5 is a research programme, not a
+  sprint.
 - **carbonsched.** One load, one machine. Multiple loads competing for slot
   capacity is min-cost matching and needs an LP dual, which a threshold
   certificate cannot supply. Preemption is free; contiguity and startup costs are
