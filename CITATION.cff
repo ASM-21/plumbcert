@@ -8,6 +8,7 @@ authors:
     orcid: "https://orcid.org/0009-0004-8758-2687"
 repository-code: "https://github.com/ASM-21/plumbcert"
 url: "https://github.com/ASM-21/plumbcert"
+license: Apache-2.0
 abstract: >-
   Five machine-checked engineering tools in Lean 4 sharing a
   certificate-checking design: an untrusted search procedure emits a small
