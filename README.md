@@ -1,5 +1,7 @@
 # plumbcert
 
+[![DOI](https://zenodo.org/badge/1375864598.svg)](https://zenodo.org/badge/latest-doi/1375864598)
+
 **Machine-checked certificates for engineering studies.** An untrusted search
 finds the answer; the Lean 4 kernel re-derives the engineering claim from a small
 certificate. Five tools, no dependencies, not even mathlib.
