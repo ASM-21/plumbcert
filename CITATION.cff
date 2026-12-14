@@ -6,6 +6,7 @@ authors:
   - given-names: Andrew
     family-names: Morrissey
     orcid: "https://orcid.org/0009-0004-8758-2687"
+doi: "10.5281/zenodo.25198287"
 repository-code: "https://github.com/ASM-21/plumbcert"
 url: "https://github.com/ASM-21/plumbcert"
 license: Apache-2.0
@@ -35,6 +36,5 @@ keywords:
   - carbon-aware computing
   - power systems
   - contingency analysis
-license: Apache-2.0
 version: 0.1.0
 date-released: "2026-08-06"
