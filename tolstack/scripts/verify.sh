@@ -62,6 +62,9 @@ for j in m10_float cover_composite flange_datum; do
   (cd python && python3 -m tolstack --quiet "../examples/$j.json")
 done
 
+echo "==> CLI on the Stage 1G floating pattern"
+(cd python && python3 -m tolstack --quiet ../examples/cover_three_dowels.json)
+
 echo "==> CLI on the Stage 1F vector loops (tilt post must FAIL: linearization misses it)"
 for j in clutch_loop vblock_loop; do
   (cd python && python3 -m tolstack --quiet "../examples/$j.json")

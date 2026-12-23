@@ -75,8 +75,9 @@ rather than adopted silently.
   cross-section with perfect circles: no orientation through depth, projected
   zones, form error, or LMC. Floating parts may slide and turn.
   The exact conditions are for two features, where turning is proved never to
-  change a verdict; for larger patterns the checks are sufficient but not
-  necessary, and a proved three-pin example shows a turn can rescue a fit. No full datum reference frames.
+  change a verdict; for larger floating patterns under slides the pairwise rule
+  is proved exact (Stage 1G), with rotation argued on paper only, and a proved
+  three-pin example shows a turn can rescue a particular build. No full datum reference frames.
   2D vector loops with angles are certified (Stage 1F) only when the closure
   has a closed-form solution `num / den`, supplied by the user; implicit loops
   and coupled outputs are not covered. Interval splitting is sound but not

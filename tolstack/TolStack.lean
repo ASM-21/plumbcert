@@ -14,3 +14,5 @@ import TolStack.Loop
 import TolStack.LoopCerts
 import TolStack.LoopExamples
 import TolStack.LoopFindings
+import TolStack.Pattern
+import TolStack.PatternExamples

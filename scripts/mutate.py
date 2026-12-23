@@ -32,6 +32,7 @@ TARGETS = [
     ("tolstack", "TolStack/RigidExamples.lean"),
     ("tolstack", "TolStack/LoopExamples.lean"),
     ("tolstack", "TolStack/LoopFindings.lean"),
+    ("tolstack", "TolStack/PatternExamples.lean"),
     ("dimcert", "DimCert/Formulas.lean"),
     ("lyapcert", "LyapCert/Examples.lean"),
     ("carbonsched", "CarbonSched/Examples.lean"),

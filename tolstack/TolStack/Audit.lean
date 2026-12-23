@@ -357,5 +357,43 @@ namespace Audit
 /-- info: 'TolStack.LoopFindings.vblock_beats_linear' does not depend on any axioms -/
 #guard_msgs in
 #print axioms TolStack.LoopFindings.vblock_beats_linear
+
+/-! ## Stage 1G: floating patterns of any size -/
+
+/-- info: 'TolStack.Pattern.passes_iff_ok' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Pattern.passes_iff_ok
+
+/-- info: 'TolStack.Pattern.assembled_of_ok' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Pattern.assembled_of_ok
+
+/-- info: 'TolStack.Pattern.exists_blocked_of_not_ok' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Pattern.exists_blocked_of_not_ok
+
+/-- info: 'TolStack.Pattern.common_point' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Pattern.common_point
+
+/-- info: 'TolStack.Pattern.ok_of_okPerFit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Pattern.ok_of_okPerFit
+
+/-- info: 'TolStack.PatternExamples.cover_passes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.PatternExamples.cover_passes
+
+/-- info: 'TolStack.PatternExamples.cover_perFit_rejects' does not depend on any axioms -/
+#guard_msgs in
+#print axioms TolStack.PatternExamples.cover_perFit_rejects
+
+/-- info: 'TolStack.PatternExamples.coverLooser_fails' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.PatternExamples.coverLooser_fails
+
+/-- info: 'TolStack.PatternExamples.coverLooser_blocked' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.PatternExamples.coverLooser_blocked
 end Audit
 end TolStack

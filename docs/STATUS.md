@@ -76,9 +76,19 @@ fails at its low end. The first pass found twelve witness coordinates no
 theorem pinned, because a build written out twice could be changed in one
 place; the builds are now named once.
 
+**A sixth stage for tolstack.** Stage 1G (21 theorems) closes the any-size
+gap Stage 1D left for floating patterns under slides. A pattern of any number of
+pins in holes, each pattern located only to itself, goes together for every
+conforming pair of parts if and only if every pin clears its hole at MMC and
+every two fits' margins sum to at least zero. Both directions are constructive:
+an explicit rational slide when it passes, and a blocking build at true
+position when it fails. A three-dowel cover that the per-fit rule rejects is
+proved to always go on, with no slack. Rotation for three or more features is
+still only argued on paper.
+
 ## What is genuinely done
 
-Five Lean developments, 437 theorems, no `sorry`, no axioms beyond the standard
+Five Lean developments, 458 theorems, no `sorry`, no axioms beyond the standard
 three, no dependencies including mathlib. Every checker is proved sound, and
 every one except the Stage 1F interval splitter is also constructively
 complete, so rejections return the counterexample; the splitter's bands carry

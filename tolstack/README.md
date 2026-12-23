@@ -44,7 +44,7 @@ axiom footprint with `#guard_msgs`.
 | The worked example's limits are 0.320 to 0.590 mm and it passes a 0.250 to 0.600 mm window | `Examples.axialGap_bounds`, `Examples.axialGap_in_window` |
 
 Those were 55 theorems and 43 definitions at Stage 1(A); the whole project,
-including Stages 1C to 1F below, is now 233 theorems. No dependencies. Not even
+including Stages 1C to 1G below, is now 254 theorems. No dependencies. Not even
 mathlib.
 
 ## Stage 1C: position tolerances (2D, MMC and RFS)
@@ -147,9 +147,9 @@ and plate B's hole has exactly the 0.400 of spare room plate A's needs.
 **Exact versus sufficient.** The two-feature results are exact: the checker
 accepts a design if and only if every conforming set of parts goes together, and
 when it rejects, it names the conforming parts that do not. The any-size pattern
-results are sufficient only. With three or more features, whether the parts go
-together can depend on details the margins do not capture, and the exact
-condition is not attempted here.
+results are sufficient only. With three or more features this stage checks
+every fit on its own, which can reject a design that always goes together. Stage
+1G below gives the exact condition for slides.
 
 **How it stays in integers.** A floating part ends up at a rational position,
 the point where two zones meet, and that point is generally not a whole number
@@ -285,6 +285,54 @@ independent and anywhere in their bands; no statistics. The V-block and post
 are idealized contacts. The clutch is the classic example's geometry with
 illustrative numbers.
 
+## Stage 1G: floating patterns of any size, exact
+
+Two parts mate through any number of pins in holes, each pattern located only to
+itself, and the pin part slides to wherever it fits. Stage 1D settled two
+features exactly and left larger patterns with the per-fit rule, which is
+sufficient but too strict. Stage 1G proves the exact rule for any size: **every
+pin clears its hole at MMC, and every two fits' virtual-condition margins sum to
+at least zero.** So at most one fit may run a negative margin, and every other
+fit must cover it.
+
+```bash
+cd python && python3 -m tolstack ../examples/cover_three_dowels.json
+```
+```
+  dowel 1        : hole VC 8.040, pin VC 8.070, margin -0.030
+  dowel 2        : hole VC 8.070, pin VC 8.040, margin 0.030
+  dowel 3        : hole VC 8.070, pin VC 8.040, margin 0.030
+  per-fit rule   : FAIL  (sufficient, not exact)
+  least pair sum : 0.000
+  exact check    : PASS
+```
+
+| Claim | Theorem |
+|---|---|
+| A floating pattern of any size assembles for every conforming pair of parts iff every pin clears its hole and every two margins sum to at least zero | `Pattern.passes_iff_ok` |
+| No false pass: an explicit rational slide puts every pin in its hole | `Pattern.assembled_of_ok` |
+| No false fail: a build with every feature conforming at its own true position that no slide assembles | `Pattern.exists_blocked_of_not_ok` |
+| Many clearance disks share a point when every two margins cover each other | `Pattern.common_point` |
+| The per-fit rule is sufficient | `Pattern.ok_of_okPerFit` |
+| A three-dowel cover the per-fit rule rejects always goes on, with no slack: one micrometre more on dowel 2 and a conforming cover and base do not go together | `PatternExamples.cover_passes`, `cover_perFit_rejects`, `coverLooser_fails`, `coverLooser_blocked` |
+
+**Why pairs are enough.** Every pair is necessary, by the Stage 1D blocking parts
+for that pair with every other feature at true position. For sufficiency, take
+the fit with the least margin `m`. Every other fit's clearance disk contains the
+whole disk of radius `max(0, −m)` about the best-fit slide, because its margin
+covers `−m`, so it is enough to meet the least fit's disk and that one small
+disk, which two disks always do when their centres are close enough. The slide is
+explicit and rational, and no Helly-type argument is needed.
+
+**What it does not model.** Placements are translations here. Two features are
+exact under rotation too (Stage 1E), which suggests the pairwise rule stays
+exact under rotation for any size: a turn cannot rescue a blocked pair whose
+features are far enough apart, and any slide is also a rigid placement. That
+argument is on paper only; the any-size statement with rotation is not
+mechanized, and Stage 1E's three-pin example shows that a turn can rescue a
+particular build. Every Stage 1C and 1D scope limit
+still applies.
+
 ## Prior art: first formalization, long-known result
 
 No formalization of worst-case tolerance stack-up, GD&T or ASME Y14.5 in a proof
@@ -312,8 +360,9 @@ was worth anything:
   MMC and RFS, floating fasteners and parts, datum feature shift on a single
   datum feature, and composite frames, Stage 1E lets floating parts turn, and
   Stage 1F certifies 2D vector loops with angles when the closure has a
-  closed-form solution. There is still no exact condition for patterns of three
-  or more features, no LMC, and no full datum reference frames.
+  closed-form solution, and Stage 1G gives the exact condition for floating
+  patterns of any size under slides. Rotation is mechanized exactly for two
+  features only, and there is no LMC and no full datum reference frame.
   ASME Y14.5 proper is a much larger effort and is deliberately out of scope.
 - **The RSS test is spread-only.** It compares RSS spread to window width and
   ignores where nominal sits, matching common practice. Its unsoundness is
@@ -406,8 +455,8 @@ between "move the nominal" and "you need tighter parts".
 
 ## Next
 
-For geometric tolerancing, in order of value: the exact condition for patterns
-of three or more features, now that rotation is known to matter there; vector
+For geometric tolerancing, in order of value: the any-size pattern rule with
+rotation mechanized (Stage 1G proves it for slides); vector
 loops whose closure has no closed form (an implicit solve, certified by a
 Newton-style residual bound); and full datum reference frames. See [../docs/ROADMAP.md](../docs/ROADMAP.md), item 9.
 

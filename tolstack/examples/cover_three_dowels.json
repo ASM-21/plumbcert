@@ -1,0 +1,16 @@
+{
+  "type": "pattern_mate",
+  "name": "cover on three dowels",
+  "units": "um",
+  "fits": [
+    {"name": "dowel 1",
+     "hole": {"label": "cover hole 1", "lo": 8100, "hi": 8150, "tol": 60},
+     "pin": {"label": "dowel 1", "lo": 7990, "hi": 8000, "tol": 70}},
+    {"name": "dowel 2",
+     "hole": {"label": "cover hole 2", "lo": 8100, "hi": 8150, "tol": 30},
+     "pin": {"label": "dowel 2", "lo": 7990, "hi": 8000, "tol": 40}},
+    {"name": "dowel 3",
+     "hole": {"label": "cover hole 3", "lo": 8100, "hi": 8150, "tol": 30},
+     "pin": {"label": "dowel 3", "lo": 7990, "hi": 8000, "tol": 40}}
+  ]
+}
