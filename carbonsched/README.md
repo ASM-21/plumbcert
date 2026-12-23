@@ -58,7 +58,7 @@ each result's axiom footprint with `#guard_msgs`.
 | Per-slot cost bounds underlying the ratio | `cost_le_of_selLe`, `cost_ge_of_selGe` |
 | Three scenarios certified optimal, with proved savings against their baselines | `Examples.*_optimal`, `Examples.*_beats*` |
 
-30 theorems, 30 definitions, no dependencies. Not even mathlib.
+34 theorems, 30 definitions, no dependencies. Not even mathlib.
 
 ## The part worth arguing about
 
