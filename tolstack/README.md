@@ -44,7 +44,7 @@ axiom footprint with `#guard_msgs`.
 | The worked example's limits are 0.320 to 0.590 mm and it passes a 0.250 to 0.600 mm window | `Examples.axialGap_bounds`, `Examples.axialGap_in_window` |
 
 Those were 55 theorems and 43 definitions at Stage 1(A); the whole project,
-including Stages 1C, 1D and 1E below, is now 188 theorems. No dependencies. Not even
+including Stages 1C to 1F below, is now 233 theorems. No dependencies. Not even
 mathlib.
 
 ## Stage 1C: position tolerances (2D, MMC and RFS)
@@ -217,6 +217,74 @@ cd python && python3 -m tolstack ../examples/cover_composite.json
 A failing two-feature joint prints the spacing its verdict needs, for example
 `with rotation : FAIL (features at least 0.211 apart)`.
 
+## Stage 1F: 2D vector loops with angles
+
+A loop that closes through an angle is nonlinear, so the 1D sum stops being the
+answer. Stage 1F certifies the output band of such a loop over its whole
+tolerance box, angles included, and shows where the linearized estimate that
+most tolerance tools report falls short.
+
+```bash
+cd python && python3 -m tolstack ../examples/tilt_post.json
+```
+```
+  certified     : [99.9740 mm, 100.0100 mm]
+  linearized    : [99.9900 mm, 100.0100 mm]  (estimate, not a bound)
+  window        : [99.9800 mm, 100.0100 mm]
+  verdict       : FAIL
+  low build     : [99990, -8725] -> 99.9748 mm
+```
+
+| Claim | Theorem |
+|---|---|
+| Interval evaluation encloses a polynomial at every rational point of a box | `Interval.ieval_sound` |
+| A split tree that checks proves the polynomial non-negative (or positive) on the box; split points are free | `Interval.check_sound`, `Interval.checkPos_sound` |
+| The cleared-denominator evaluation is ordinary evaluation at integer points, and does not depend on how a rational point is written | `Expr.evalS_one`, `Expr.evalS_scale` |
+| A checked certificate proves a loop output's band at every rational point | `Loop.Ratio.within_of_check` |
+| The same band, restated at integer points in plain arithmetic | `Loop.Ratio.Within.int` |
+| One-way roller clutch: contact angle cosine certified in [0.991887, 0.993242], both ends attained to 1e-6, inside the 6.5° to 7.5° window | `LoopExamples.clutch_band`, `clutch_lo_attained`, `clutch_hi_attained`, `clutch_window` |
+| Cylinder in a V-block with a ±0.25° half-angle: top height certified in [24.074, 24.211] mm, both ends attained to 1 µm | `LoopExamples.vblock_band`, `vblock_lo_attained`, `vblock_hi_attained`, `vblock_window` |
+| Tilted post, ±1°: height certified in [99.974, 100.010] mm, and a 99.980 mm requirement is not met | `LoopExamples.tilt_band`, `tilt_window_fails` |
+| **A linearized worst case is not a bound.** The post's loop is even in the tilt, so linearizing at square gives the angle no effect and reports 99.990 mm; an in-tolerance post sits 15 µm lower | `LoopFindings.tilt_even`, `LoopFindings.tilt_linearized_misses` |
+| Away from a stationary point the miss is second order but still a miss: an in-range V-block build beats the linearized high | `LoopFindings.vblock_beats_linear` |
+
+**How angles get in without trigonometry.** Each angle θ is written through
+`t = tan(θ/2)`, so `cos θ = (1 − t²)/(1 + t²)` and `sin θ = 2t/(1 + t²)`. A
+solved loop is then a ratio of polynomials in lengths and these tangents, and
+a bound on it is a polynomial sign condition once the denominator is cleared.
+Tangents are scaled by 10⁶ to integers. Turning a tolerance in degrees into a
+tangent box needs `tan`, which Lean does not have here, so the Python bridge
+does it, **rounded outward for the proved box and inward for the witnesses**,
+and prints both boxes. That is the one step in this stage Lean does not check.
+A spec angle (the clutch window) becomes a cosine bound the same way, rounded
+inward.
+
+**Rational points, no rational numbers.** The bound is proved at every rational
+point of the box, not only integer micrometres, without a rational library: a
+point `n/q` is carried as integer numerators and one denominator, and the
+expression is evaluated homogenized, `q^deg · e(n/q)`. Real points follow by
+continuity, which is a paper step.
+
+**Sound, not complete.** Interval splitting can only fail to find a proof, never
+prove something false, and the split points are untrusted search hints. Because
+it is not complete, exactness is shown separately: each certified band comes with
+in-tolerance builds that land within one resolution step (1 µm, or 1e-6 on a
+cosine) of each end.
+
+**Prior art.** The vector-loop method and its linearization (the direct
+linearization method, DLM) are standard; that linearization error grows with
+nonlinearity is known there too. Certified interval bounds in proof assistants
+are also established. What is new is the combination: a machine-checked band for
+a tolerance loop with angular inputs, and a machine-checked case of a linearized
+worst case missing a real build. See [../docs/RELATED-WORK.md](../docs/RELATED-WORK.md).
+
+**What it does not model.** One closed-form output per loop: the user (or the
+JSON) supplies the solved closure as `num / den`, so loops that need an
+iterative solve, or have several coupled outputs, are not covered. Inputs are
+independent and anywhere in their bands; no statistics. The V-block and post
+are idealized contacts. The clutch is the classic example's geometry with
+illustrative numbers.
+
 ## Prior art: first formalization, long-known result
 
 No formalization of worst-case tolerance stack-up, GD&T or ASME Y14.5 in a proof
@@ -242,10 +310,10 @@ was worth anything:
   correct about the chain it was given.
 - **The stack itself is 1D.** Stages 1C and 1D add position tolerances with
   MMC and RFS, floating fasteners and parts, datum feature shift on a single
-  datum feature, and composite frames, and Stage 1E lets floating parts turn,
-  but there are still no 2D vector loops, no angular contributions, no exact
-  condition for patterns of three or more features, no LMC, and no full datum
-  reference frames.
+  datum feature, and composite frames, Stage 1E lets floating parts turn, and
+  Stage 1F certifies 2D vector loops with angles when the closure has a
+  closed-form solution. There is still no exact condition for patterns of three
+  or more features, no LMC, and no full datum reference frames.
   ASME Y14.5 proper is a much larger effort and is deliberately out of scope.
 - **The RSS test is spread-only.** It compares RSS spread to window width and
   ignores where nominal sits, matching common practice. Its unsoundness is
@@ -339,8 +407,9 @@ between "move the nominal" and "you need tighter parts".
 ## Next
 
 For geometric tolerancing, in order of value: the exact condition for patterns
-of three or more features, now that rotation is known to matter there; 2D vector
-loops with angular contributions; and full datum reference frames. See [../docs/ROADMAP.md](../docs/ROADMAP.md), item 9.
+of three or more features, now that rotation is known to matter there; vector
+loops whose closure has no closed form (an implicit solve, certified by a
+Newton-style residual bound); and full datum reference frames. See [../docs/ROADMAP.md](../docs/ROADMAP.md), item 9.
 
 Across the wider brief: Stage 1(B) is the dimensional-consistency checker, which reuses this
 same shape: a decidable predicate, a soundness theorem, a Python companion.

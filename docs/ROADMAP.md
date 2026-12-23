@@ -82,9 +82,14 @@ frames, each exact for two features and sufficient for any number (1D); then
 rotation of floating parts, with every two-feature result proved exact under any
 turn and a three-pin example where a turn rescues a fit no slide can (1E). The
 rational coordinates this needed were handled by scaling the scene, so there is
-still no dependency. Still open, in order of value: (a) the exact condition for
-patterns of three or more features, now including rotation; (b) 2D vector loops
-with angular contributions; (c) full datum reference frames, plane plus two
+still no dependency. Then 2D vector loops with angles
+whose closure has a closed form (1F): angles through half-angle tangents,
+bands proved by interval splitting at every rational point, ends attained by
+witness builds, and a checked build that a linearized worst case misses. Still
+open, in order of value: (a) the exact condition for patterns of three or more
+features, now including rotation; (b) vector loops with no closed-form closure,
+which need a certified implicit solve (a Newton-style residual bound, the same
+machinery item 12 needs); (c) full datum reference frames, plane plus two
 features, with secondary datum shift. Full ASME Y14.5 is a research programme, not a sprint, and should be
 described that way.
 

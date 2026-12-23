@@ -1,0 +1,38 @@
+{
+  "type": "vector_loop",
+  "name": "one-way clutch contact angle",
+  "note": "Roller clutch: a roller of diameter c wedges between a flat on the hub, at distance a from the hub axis, and the ring bore of diameter e. The contact angle phi satisfies cos(phi) = (2a + c) / (e - c). Illustrative numbers.",
+  "vars": [
+    {
+      "name": "a",
+      "label": "hub flat",
+      "nominal": 27710,
+      "lowDev": -10,
+      "upDev": 10
+    },
+    {
+      "name": "c",
+      "label": "roller dia",
+      "nominal": 22000,
+      "lowDev": -4,
+      "upDev": 4
+    },
+    {
+      "name": "e",
+      "label": "ring bore",
+      "nominal": 100000,
+      "lowDev": -25,
+      "upDev": 25
+    }
+  ],
+  "output": {
+    "num": "2*a + c",
+    "den": "e - c"
+  },
+  "display": "acos_deg",
+  "resolution": "1/1000000",
+  "window_deg": {
+    "lo": 6.5,
+    "hi": 7.5
+  }
+}

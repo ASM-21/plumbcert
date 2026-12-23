@@ -58,6 +58,21 @@ previously presented `rss_check_unsound` with an emphasis that implied novelty.
 It is now presented as **known in the tolerance literature, here machine-checked
 with an explicit counterexample**.
 
+**Stage 1F (vector loops).** The vector-loop method and its first-order
+linearization are standard in 2D tolerance analysis: Chase, Gao and Magleby,
+"General 2-D tolerance analysis of mechanical assemblies with small kinematic
+adjustments," *Journal of Design and Manufacturing* 5(4), 1995; the roller
+clutch example goes back to Fortini, *Dimensioning for Interchangeable
+Manufacture*, 1967. That linearization error grows with nonlinearity is
+discussed there. Certified interval bounds over boxes in proof assistants are
+also established: Solovyev and Hales, "Formal verification of nonlinear
+inequalities with Taylor interval approximations," *NFM* 2013 (the Flyspeck
+inequalities, HOL Light), and Hölzl's `approximation` method for Isabelle/HOL
+(2009). What `tolstack` adds is the combination, in core Lean: machine-checked
+bands for tolerance loops with angular inputs, and machine-checked builds that a
+linearized worst case misses. Citation details for these four should be checked
+against the sources before they appear in a paper.
+
 ### dimcert — re-instantiation, not novel
 
 This is the area where the search was most deflating, and the tool has been

@@ -6,11 +6,13 @@
     python -m tolstack examples/m10_float.json        # floating fastener, exact
     python -m tolstack examples/cover_composite.json  # composite callouts, floating parts
     python -m tolstack examples/flange_datum.json     # datum feature shift at MMB
+    python -m tolstack examples/vblock_loop.json      # 2D vector loop with an angle
 
 Exit code is 1 when the worst-case check fails, so this drops straight into CI
 on a drawing change. A JSON file with "type": "position_fit" is checked as a
 pin-in-hole position fit instead of a 1D stack; "float_fit", "composite_mate"
-and "datum_joint" are the Stage 1D joint checks.
+and "datum_joint" are the Stage 1D joint checks; "vector_loop" is the Stage 1F
+nonlinear loop check, certified by interval splitting.
 """
 
 from __future__ import annotations
@@ -22,7 +24,7 @@ from pathlib import Path
 
 from .io import load_stack, stack_to_lean
 from .model import mm, report
-from . import joints, position
+from . import joints, loop, position
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -37,6 +39,8 @@ def main(argv: list[str] | None = None) -> int:
         return _main_fit(position.parse_fit(data), args)
     if joints.is_joint(data):
         return _main_joint(joints.parse_joint(data), args)
+    if loop.is_loop(data):
+        return _main_loop(loop.parse_loop(data), args)
 
     s, lo, hi = load_stack(args.stack)
     ok = s.fits_within(lo, hi)
@@ -98,6 +102,21 @@ def _main_joint(j, args: argparse.Namespace) -> int:
         print("PASS" if ok else "FAIL")
         return 0 if ok else 1
     print(joints.report_joint(j))
+    return 0 if ok else 1
+
+
+def _main_loop(L: "loop.Loop", args: argparse.Namespace) -> int:
+    L.certify()
+    ok = L.ok()
+    if args.lean:
+        out = Path(args.lean)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(loop.loop_to_lean(L))
+        print(f"wrote {out}")
+    if args.quiet:
+        print("PASS" if ok else "FAIL")
+        return 0 if ok else 1
+    print(loop.report(L))
     return 0 if ok else 1
 
 

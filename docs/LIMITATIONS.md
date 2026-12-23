@@ -76,8 +76,17 @@ rather than adopted silently.
   zones, form error, or LMC. Floating parts may slide and turn.
   The exact conditions are for two features, where turning is proved never to
   change a verdict; for larger patterns the checks are sufficient but not
-  necessary, and a proved three-pin example shows a turn can rescue a fit. No full datum reference frames, no 2D vector
-  loops or angular contributions. Full ASME Y14.5 is a research programme, not a
+  necessary, and a proved three-pin example shows a turn can rescue a fit. No full datum reference frames.
+  2D vector loops with angles are certified (Stage 1F) only when the closure
+  has a closed-form solution `num / den`, supplied by the user; implicit loops
+  and coupled outputs are not covered. Interval splitting is sound but not
+  complete, so exactness of each band rests on separate witness builds, and a
+  hard loop can simply fail to certify. Two steps are on paper: turning a degree
+  tolerance into a half-angle tangent box (and a spec angle into a cosine bound)
+  is done in Python with outward or inward rounding, because Lean has no `tan`
+  here; and the bands are proved at every rational point, with real points left
+  to continuity. The linearized estimates the tool prints are Python numbers,
+  checked by a test, not by Lean. Full ASME Y14.5 is a research programme, not a
   sprint.
 - **carbonsched.** One load, one machine. Multiple loads competing for slot
   capacity is min-cost matching and needs an LP dual, which a threshold

@@ -291,5 +291,71 @@ namespace Audit
 #guard_msgs in
 #print axioms TolStack.RotationExample.rotation_rescues
 
+
+/-! ## Stage 1F: vector loops by interval splitting -/
+
+/-- info: 'TolStack.Interval.ieval_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Interval.ieval_sound
+
+/-- info: 'TolStack.Interval.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Interval.check_sound
+
+/-- info: 'TolStack.Interval.checkPos_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Interval.checkPos_sound
+
+/-- info: 'TolStack.Interval.Expr.evalS_one' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms TolStack.Interval.Expr.evalS_one
+
+/-- info: 'TolStack.Interval.Expr.evalS_scale' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Interval.Expr.evalS_scale
+
+/-- info: 'TolStack.Loop.Ratio.within_of_check' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Loop.Ratio.within_of_check
+
+/-- info: 'TolStack.Loop.Ratio.Within.int' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Loop.Ratio.Within.int
+
+/-- info: 'TolStack.LoopExamples.clutch_band' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.LoopExamples.clutch_band
+
+/-- info: 'TolStack.LoopExamples.clutch_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.LoopExamples.clutch_window
+
+/-- info: 'TolStack.LoopExamples.vblock_band' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.LoopExamples.vblock_band
+
+/-- info: 'TolStack.LoopExamples.vblock_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.LoopExamples.vblock_window
+
+/-- info: 'TolStack.LoopExamples.tilt_band' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.LoopExamples.tilt_band
+
+/-- info: 'TolStack.LoopExamples.tilt_window_fails' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.LoopExamples.tilt_window_fails
+
+/-- info: 'TolStack.LoopFindings.tilt_even' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.LoopFindings.tilt_even
+
+/-- info: 'TolStack.LoopFindings.tilt_linearized_misses' does not depend on any axioms -/
+#guard_msgs in
+#print axioms TolStack.LoopFindings.tilt_linearized_misses
+
+/-- info: 'TolStack.LoopFindings.vblock_beats_linear' does not depend on any axioms -/
+#guard_msgs in
+#print axioms TolStack.LoopFindings.vblock_beats_linear
 end Audit
 end TolStack

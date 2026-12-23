@@ -62,11 +62,27 @@ the example pins 64 of 66 literals; the other two are the slide after the turn,
 which has real slack inside the clearance, and the exact landing is pinned by a
 separate theorem.
 
+**A fifth stage for tolstack.** Stage 1F (45 theorems) certifies 2D vector
+loops whose closure involves angles. Angles enter through their half-angle
+tangent, so a solved loop is a ratio of polynomials, and a band on it is proved
+by interval evaluation over a tree of splits at every rational point of the
+tolerance box, in core Lean. The checker is sound but not complete, so each
+band also carries in-tolerance builds attaining both ends to one resolution
+step. Worked examples are a one-way roller clutch, a cylinder in a V-block with
+a toleranced V angle, and a tilted post, where an in-tolerance part sits 15 µm
+below the linearized worst case. A full mutation pass on the two new example modules
+pins 109 of 110 literals; the one left is the upper bound of a window that
+fails at its low end. The first pass found twelve witness coordinates no
+theorem pinned, because a build written out twice could be changed in one
+place; the builds are now named once.
+
 ## What is genuinely done
 
-Five Lean developments, 392 theorems, no `sorry`, no axioms beyond the standard
-three, no dependencies including mathlib. Every checker is proved sound and
-constructively complete, so rejections return the counterexample. Every
+Five Lean developments, 437 theorems, no `sorry`, no axioms beyond the standard
+three, no dependencies including mathlib. Every checker is proved sound, and
+every one except the Stage 1F interval splitter is also constructively
+complete, so rejections return the counterexample; the splitter's bands carry
+witness builds instead. Every
 generated certificate is regenerated and diffed by the gate. Every quoted figure
 in the prose is recomputed from the tools. Three prose guards and the axiom gate
 are each verified by injecting the failure they claim to catch.

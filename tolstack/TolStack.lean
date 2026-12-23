@@ -9,3 +9,8 @@ import TolStack.Datum
 import TolStack.DatumExamples
 import TolStack.Rigid
 import TolStack.RigidExamples
+import TolStack.Interval
+import TolStack.Loop
+import TolStack.LoopCerts
+import TolStack.LoopExamples
+import TolStack.LoopFindings

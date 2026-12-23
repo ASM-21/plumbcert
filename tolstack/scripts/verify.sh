@@ -41,6 +41,13 @@ if ! diff -q /tmp/tolstack_fit_golden.txt python/tests/golden/dowel_fit_report.t
 fi
 echo "    golden position-fit report matches"
 
+echo "==> Stage 1F loop modules current with the solver"
+if [ -n "${PLUMBCERT_MUTATING:-}" ]; then
+  echo "    skipped under mutation testing (the diff would kill every mutant)"
+else
+  python3 scripts/gen_loops.py --check
+fi
+
 echo "==> python tests"
 (cd python && python3 -m unittest discover -s tests -t . -q)
 
@@ -54,6 +61,14 @@ echo "==> CLI on the Stage 1D joints (floating fastener, composite frames, datum
 for j in m10_float cover_composite flange_datum; do
   (cd python && python3 -m tolstack --quiet "../examples/$j.json")
 done
+
+echo "==> CLI on the Stage 1F vector loops (tilt post must FAIL: linearization misses it)"
+for j in clutch_loop vblock_loop; do
+  (cd python && python3 -m tolstack --quiet "../examples/$j.json")
+done
+if (cd python && python3 -m tolstack --quiet ../examples/tilt_post.json); then
+  echo "FAIL: tilt_post.json should fail its window"; exit 1
+fi
 
 echo
 echo "ALL CHECKS PASSED"

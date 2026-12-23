@@ -1,0 +1,13 @@
+{
+  "type": "vector_loop",
+  "name": "cylinder in a V-block, height of the top",
+  "note": "A cylinder of diameter d rests in a V of included angle 2*alpha. The top of the cylinder sits at H = d * (1 + 1/sin(alpha)) / 2 above the vertex. With t = tan(alpha/2) this is H = d (1 + t)^2 / (4 t). T = 10^6 t.",
+  "constants": {"S": 1000000},
+  "vars": [
+    {"name": "d", "label": "cylinder dia", "nominal": 20000, "lowDev": -5, "upDev": 5},
+    {"name": "T", "label": "half V angle", "kind": "angle", "nominal_deg": 45, "lowDev_deg": -0.25, "upDev_deg": 0.25, "scale": 1000000}
+  ],
+  "output": {"num": "d * (S + T) * (S + T)", "den": "4 * S * T"},
+  "resolution": 1,
+  "window": {"lo": 24060, "hi": 24225}
+}

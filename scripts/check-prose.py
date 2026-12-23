@@ -51,6 +51,15 @@ NUMERIC_CHECKS = [
      ["../examples/flange_datum.json"],
      [(r"pattern fit VC margin\s+: (-[\d.]+)", ["tolstack/TUTORIAL.md"]),
       (r"datum fit MMB clearance : ([\d.]+)", ["tolstack/TUTORIAL.md"])]),
+    ("tolstack tilted post certified band and linearized low", "tolstack", "tolstack",
+     ["../examples/tilt_post.json"],
+     [(r"certified     : \[([\d.]+) mm, ([\d.]+) mm\]", ["tolstack/README.md"]),
+      (r"linearized    : \[([\d.]+) mm", ["tolstack/README.md"]),
+      (r"low build     : .* -> ([\d.]+) mm", ["tolstack/README.md"])]),
+    ("tolstack V-block certified band", "tolstack", "tolstack",
+     ["../examples/vblock_loop.json"],
+     [(r"certified     : \[([\d.]+) mm, ([\d.]+) mm\]", ["tolstack/TUTORIAL.md"]),
+      (r"linearized    : \[[\d.]+ mm, ([\d.]+) mm\]", ["tolstack/TUTORIAL.md"])]),
 ]
 
 # The template must stay runnable: it is the documented on-ramp for a stranger
@@ -144,6 +153,12 @@ REQUIRED_CAVEATS = [
      "exactness is claimed for two features, not for larger patterns"),
     ("tolstack/TUTORIAL.md", "rotation is\ncovered exactly only for two features",
      "the tutorial states the scope of the rotation results"),
+    ("tolstack/README.md", "the one step in this stage Lean does not check",
+     "the angle-to-tangent rounding is done in Python, not Lean"),
+    ("tolstack/README.md", "Sound, not complete",
+     "the interval splitter is not claimed complete"),
+    ("tolstack/README.md", "linearization error grows with\nnonlinearity is known",
+     "the linearization finding is not claimed as new"),
 ]
 
 # Phrases that overclaim. Allowed only inside a blockquote (scoped attribution).

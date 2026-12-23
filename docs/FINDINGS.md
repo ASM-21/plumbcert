@@ -115,6 +115,31 @@ methods, and they are load-bearing for how the tools should be used.
 
 ---
 
+## C4a. A linearized worst case is not a bound for a loop with angles
+
+**Claim.** The direct linearization estimate for a 2D vector loop can miss an
+in-tolerance build, by 15 µm in a plain example.
+
+**Rests on.** C1, C2.
+
+**Reproduce.** `cd tolstack/python && python3 -m tolstack ../examples/tilt_post.json`
+
+**Evidence.** `TolStack.LoopFindings.tilt_even` proves the tilted-post loop is
+even in the tilt, so its first-order sensitivity at the square position is zero
+and any linearization there reports the shortest post, 99.990 mm, as the low.
+`TolStack.LoopFindings.tilt_linearized_misses` exhibits a post inside the ±1°
+tolerance (rounded inward) below 99.975 mm, and
+`TolStack.LoopExamples.tilt_window_fails` proves the 99.980 mm requirement the
+estimate passes is not met. `TolStack.LoopExamples.tilt_band` certifies the
+true low, 99.974 mm. The engineering point (cosine error is second order and a
+first-order sum cannot see it) is known in the tolerance literature; this is a
+machine-checked instance, like the RSS counterexample.
+
+**What would falsify it.** Nothing, given the definitions; what it depends on is
+that the post is modelled as rigid and the tilt tolerance as an angle range.
+
+---
+
 ## C5. gridcert's sensitivity rows are derived, not asserted
 
 **Claim.** Each PTDF row entry is checked against a zero-residual solution of the

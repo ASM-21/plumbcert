@@ -30,6 +30,8 @@ TARGETS = [
     ("tolstack", "TolStack/PositionExamples.lean"),
     ("tolstack", "TolStack/DatumExamples.lean"),
     ("tolstack", "TolStack/RigidExamples.lean"),
+    ("tolstack", "TolStack/LoopExamples.lean"),
+    ("tolstack", "TolStack/LoopFindings.lean"),
     ("dimcert", "DimCert/Formulas.lean"),
     ("lyapcert", "LyapCert/Examples.lean"),
     ("carbonsched", "CarbonSched/Examples.lean"),
@@ -66,6 +68,13 @@ EXPECTED_SURVIVORS: dict[str, str] = {
     # by `turned_exact`, which has no translation in it.
     "tolstack:TolStack/RigidExamples.lean:58": "slide inside the clearance after the turn; "
                    "the exact landing is pinned by turned_exact",
+    # tolstack/TolStack/LoopExamples.lean, `tilt_window_fails`: the window's
+    # upper bound. The post fails its window at the low end, so raising the
+    # upper bound leaves a true (still failing) statement. The band itself,
+    # both ends, is pinned by `tilt_band` with `tilt_lo_attained` and
+    # `tilt_hi_attained`.
+    "tolstack:TolStack/LoopExamples.lean:152": "the window fails at its low end, so its upper "
+                   "bound has slack; the band is pinned by tilt_band and its witnesses",
 }
 
 
@@ -97,6 +106,10 @@ def main() -> int:
     args = ap.parse_args()
 
     env = dict(os.environ)
+    # A generated module also fails its project's "regenerated and unchanged"
+    # diff, so every mutant of it would die there whatever the theorems say.
+    # Tell the gates to skip that diff, so a kill means a theorem caught it.
+    env["PLUMBCERT_MUTATING"] = "1"
     targets = [t for t in TARGETS if not args.project or t[0] == args.project]
 
     total = survived = 0
