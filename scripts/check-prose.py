@@ -56,16 +56,38 @@ NUMERIC_CHECKS = [
 # The template must stay runnable: it is the documented on-ramp for a stranger
 # testing the headline tool on their own network.
 def check_theorem_count() -> list[str]:
-    """The headline count in STATUS.md must match what stats.sh computes."""
+    """The headline count in STATUS.md, and each project README's own count,
+    must match what stats.sh computes.
+
+    The per-project check was added after dimcert's README was found saying 72
+    theorems and 120 definitions while stats.sh counted 84 and 123, and
+    carbonsched's saying 30 theorems against 34: only the STATUS.md total was
+    guarded, so per-project counts drifted silently as stages landed.
+    """
     r = subprocess.run(["./scripts/stats.sh"], cwd=ROOT, capture_output=True, text=True)
     m = re.search(r"TOTAL\s+(\d+)", r.stdout)
     if not m:
         return ["scripts/stats.sh produced no TOTAL line; this guard is stale"]
     total = m.group(1)
+    bad = []
     text = (ROOT / "docs" / "STATUS.md").read_text()
     if f"{total} theorems" not in text:
-        return [f"docs/STATUS.md does not state the computed theorem count {total}"]
-    return []
+        bad.append(f"docs/STATUS.md does not state the computed theorem count {total}")
+    rows = re.findall(r"^(\w+)\s+(\d+)\s+(\d+)\s+\d+\s+\d+$", r.stdout, re.M)
+    if not rows:
+        return bad + ["scripts/stats.sh produced no project rows; this guard is stale"]
+    for project, thms, defs in rows:
+        readme = ROOT / project / "README.md"
+        if not readme.exists():
+            continue
+        body = _flat(readme.read_text())
+        if f"{thms} theorems" not in body:
+            bad.append(f"{project}/README.md does not state the computed theorem count {thms}")
+        for t, d in re.findall(r"(\d+) theorems, (\d+) definitions", body):
+            if (t, d) != (thms, defs):
+                bad.append(f"{project}/README.md says {t} theorems, {d} definitions; "
+                           f"stats.sh counts {thms} and {defs}")
+    return bad
 
 
 def check_template() -> list[str]:
@@ -237,7 +259,17 @@ def inject() -> int:
     finally:
         p.write_text(orig)
 
-    # 3. overclaiming
+    # 3. per-project theorem count
+    p = ROOT / "dimcert" / "README.md"; orig = p.read_text()
+    try:
+        p.write_text(re.sub(r"\d+ theorems, \d+ definitions", "1 theorems, 1 definitions", orig))
+        fired = bool(check_theorem_count())
+        print(f"{'ok  ' if fired else 'FAIL'}  theorem count guard fires on a stale project README count")
+        ok &= fired
+    finally:
+        p.write_text(orig)
+
+    # 4. overclaiming
     p = ROOT / "docs" / "RELATED-WORK.md"; orig = p.read_text()
     try:
         p.write_text(orig + "\nThis is a breakthrough.\n")

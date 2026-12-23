@@ -62,7 +62,7 @@ being true.
 | 18 power-systems and heat-transfer formulas are consistent | `Formulas.*_checks` |
 | 4 deliberately wrong formulas are rejected, and two malformed ones have no dimension at all | `Formulas.*_rejected`, `badSqrt_has_no_dimension` |
 
-72 theorems, 120 definitions, no dependencies. Not even mathlib.
+84 theorems, 123 definitions, no dependencies. Not even mathlib.
 
 ## Prior art: this is a re-instantiation
 

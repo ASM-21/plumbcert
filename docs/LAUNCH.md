@@ -80,7 +80,7 @@ credibility. Nothing here should take more than an evening except items 8 and 9.
 - **Hacker News.** The audience overlap is poor and the failure mode is a thread
   arguing about whether formal methods are worth it, which teaches you nothing
   and costs a first impression you only get once.
-- **Leading with the theorem count anywhere.** 259 theorems is a number that
+- **Leading with the theorem count anywhere.** 392 theorems is a number that
   impresses nobody who knows what a theorem is. Lead with a result.
 
 ---
