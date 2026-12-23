@@ -41,6 +41,16 @@ tight-window theorem used constants 350 and 550 that could be changed to yield a
 cannot catch. It is now pinned by `axialGap_tight_window_is_tight`. Recorded
 because a guard that has never found anything is an assumption.
 
+**A gap in the gate, found and closed.** For `gridcert` and `carbonsched` the
+gate regenerates `Examples.lean` from the solver before building it, and fails
+if the result differs from what was committed. Under mutation that step
+overwrote the mutant with the solver's output and then failed on the diff, so
+every mutant was killed without any theorem being consulted, and the earlier
+all-killed result for those two projects showed nothing. Mutation runs now set
+`PLUMBCERT_MUTATING=1`, and the gates skip regeneration under it, so the mutant
+is what gets built. Rerun that way, all 293 `gridcert` literals and all 73
+`carbonsched` literals are still killed, now by the theorems.
+
 **Known slack.** One entry is registered in the script's `EXPECTED_SURVIVORS`
 with its reason: the window constants inside `axialGap_tight_window_fails` are
 an existential over a window strictly inside the reachable interval, so no

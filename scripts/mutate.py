@@ -107,8 +107,10 @@ def main() -> int:
 
     env = dict(os.environ)
     # A generated module also fails its project's "regenerated and unchanged"
-    # diff, so every mutant of it would die there whatever the theorems say.
-    # Tell the gates to skip that diff, so a kill means a theorem caught it.
+    # check, and gridcert's and carbonsched's gates regenerate the module over
+    # the mutant before building it. Either way every mutant would die there,
+    # whatever the theorems say. Tell the gates to skip that step, so a kill
+    # means a theorem caught it.
     env["PLUMBCERT_MUTATING"] = "1"
     targets = [t for t in TARGETS if not args.project or t[0] == args.project]
 
