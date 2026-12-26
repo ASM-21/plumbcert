@@ -33,6 +33,7 @@ TARGETS = [
     ("tolstack", "TolStack/LoopExamples.lean"),
     ("tolstack", "TolStack/LoopFindings.lean"),
     ("tolstack", "TolStack/PatternExamples.lean"),
+    ("tolstack", "TolStack/ImplicitExamples.lean"),
     ("dimcert", "DimCert/Formulas.lean"),
     ("lyapcert", "LyapCert/Examples.lean"),
     ("carbonsched", "CarbonSched/Examples.lean"),
@@ -76,6 +77,12 @@ EXPECTED_SURVIVORS: dict[str, str] = {
     # `tilt_hi_attained`.
     "tolstack:TolStack/LoopExamples.lean:152": "the window fails at its low end, so its upper "
                    "bound has slack; the band is pinned by tilt_band and its witnesses",
+    # tolstack/TolStack/ImplicitExamples.lean, `cam_window`: the requirement's
+    # upper limit, 42.420 mm against a certified top of 42.373 mm. Raising it
+    # leaves a true, weaker statement. The band is pinned by `cam_facts` and
+    # both ends by `cam_lo_attained` and `cam_hi_attained`.
+    "tolstack:TolStack/ImplicitExamples.lean:556": "the cam window's upper limit has real margin "
+                   "over the band; the band is pinned by cam_facts and its witnesses",
 }
 
 
@@ -104,6 +111,7 @@ def main() -> int:
     ap.add_argument("--full", action="store_true", help="test every literal")
     ap.add_argument("--sample", type=int, default=10, help="literals per project")
     ap.add_argument("--project", help="restrict to one project")
+    ap.add_argument("--target", help="restrict to one module, e.g. TolStack/ImplicitExamples.lean")
     args = ap.parse_args()
 
     env = dict(os.environ)
@@ -113,7 +121,8 @@ def main() -> int:
     # whatever the theorems say. Tell the gates to skip that step, so a kill
     # means a theorem caught it.
     env["PLUMBCERT_MUTATING"] = "1"
-    targets = [t for t in TARGETS if not args.project or t[0] == args.project]
+    targets = [t for t in TARGETS if (not args.project or t[0] == args.project)
+               and (not args.target or t[1] == args.target)]
 
     total = survived = 0
     findings: list[str] = []

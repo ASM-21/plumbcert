@@ -78,11 +78,17 @@ rather than adopted silently.
   change a verdict; for larger floating patterns under slides the pairwise rule
   is proved exact (Stage 1G), with rotation argued on paper only, and a proved
   three-pin example shows a turn can rescue a particular build. No full datum reference frames.
-  2D vector loops with angles are certified (Stage 1F) only when the closure
-  has a closed-form solution `num / den`, supplied by the user; implicit loops
-  and coupled outputs are not covered. Interval splitting is sound but not
+  2D vector loops with angles are certified (Stage 1F) when the closure has a
+  closed-form solution `num / den`, and (Stage 1H) when it has one unknown
+  given only by a closure residual `F(x, y) = 0` on a branch the user states.
+  Loops with several coupled unknowns are not covered unless reduced to one
+  residual first. For Stage 1H, that a closure exists at all for a real build
+  follows from the proved sign change by the intermediate value theorem, a
+  paper step; the band and uniqueness claims are proved for every closure that
+  does exist, at every rational point. Interval splitting is sound but not
   complete, so exactness of each band rests on separate witness builds, and a
-  hard loop can simply fail to certify. Two steps are on paper: turning a degree
+  hard loop can simply fail to certify (the Stage 1H four-bar did, until the
+  centred bound was added). Two steps are on paper: turning a degree
   tolerance into a half-angle tangent box (and a spec angle into a cosine bound)
   is done in Python with outward or inward rounding, because Lean has no `tan`
   here; and the bands are proved at every rational point, with real points left

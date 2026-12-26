@@ -44,7 +44,7 @@ axiom footprint with `#guard_msgs`.
 | The worked example's limits are 0.320 to 0.590 mm and it passes a 0.250 to 0.600 mm window | `Examples.axialGap_bounds`, `Examples.axialGap_in_window` |
 
 Those were 55 theorems and 43 definitions at Stage 1(A); the whole project,
-including Stages 1C to 1G below, is now 254 theorems. No dependencies. Not even
+including Stages 1C to 1H below, is now 321 theorems. No dependencies. Not even
 mathlib.
 
 ## Stage 1C: position tolerances (2D, MMC and RFS)
@@ -333,6 +333,71 @@ mechanized, and Stage 1E's three-pin example shows that a turn can rescue a
 particular build. Every Stage 1C and 1D scope limit
 still applies.
 
+## Stage 1H: loops with no closed-form closure
+
+Stage 1F needs the loop's output written as a ratio of polynomials. Most real
+loops cannot be written that way. A four-bar linkage's rocker angle is a root of
+a quadratic, and so is the height of a follower riding an eccentric cam: both
+involve a square root. What they do have is a closure residual, a polynomial
+`F(x, y)` in the toleranced inputs `x` and the unknown output `y` that is zero
+exactly when the parts go together. Stage 1H certifies the band of `y` from `F`
+alone, with no solved form.
+
+```bash
+cd python && python3 -m tolstack ../examples/toggle_implicit.json
+```
+```
+  certified     : [74.0349 deg, 74.3197 deg], one closure per build
+  linearized    : [74.0344 deg, 74.3121 deg]  (estimate, not a bound)
+  attained      : low build closes below 74.0350 deg, high build above 74.3197 deg
+  window        : [74 deg, 74.315 deg]
+  verdict       : FAIL
+```
+
+| Claim | Theorem |
+|---|---|
+| The divided difference of a polynomial, built structurally like a derivative, satisfies `e[i := j] − e = (xⱼ − xᵢ) · dd e` exactly, at every rational point | `Expr.dd_identity` |
+| **Centred interval bound.** The value at the box centre plus a divided-difference bound for each coordinate is a lower bound at every rational point of the box; its error is second order in the box width | `Interval.centred_sound`, `Interval.checkPosC_sound` |
+| Every closure on the assembly's branch lies strictly inside the certified band | `Implicit.Loop.closure_mem_band` |
+| A build has at most one closure on the branch, so the assembly has one configuration there | `Implicit.Loop.closure_unique` |
+| For every build the residual changes sign across the band, so a closure exists there (by the intermediate value theorem, a paper step) | `Implicit.Loop.bracket` |
+| An integer build with a positive (negative) residual at some value in the band closes below (above) that value, at any denominator | `Implicit.Loop.closure_lt`, `Implicit.Loop.closure_gt` |
+| Four-bar, crank at 90°: rocker angle certified in [90.3928°, 90.7665°], each end attained to two units of `10⁶ tan(θ/2)` (about 0.0001°), inside a 90.2° to 91° window | `ImplicitExamples.fourbar_band`, `fourbar_unique`, `fourbar_lo_attained`, `fourbar_hi_attained`, `fourbar_window` |
+| Eccentric cam with a roller follower: height certified in [42.281, 42.373] mm, ends attained to 1 µm | `ImplicitExamples.cam_band`, `cam_lo_attained`, `cam_hi_attained`, `cam_window` |
+| **Linearized again misses.** With the crank where the rocker bottoms out, the crank's ±1° drops out of a linearized stack; it reports 74.3121° as the top, an in-tolerance build closes above 74.3197°, and a 74.315° limit the estimate passes is not met | `ImplicitExamples.toggle_linearized_misses_hi`, `toggle_window_fails` |
+
+**The certificate is the one-dimensional interval Newton test.** On a branch
+`[Ylo, Yhi]` of the unknown, which is an assumption about the assembly (the
+four-bar's open configuration, the roller above the disc centre), three
+positivity checks over split trees prove the band `[lo, hi]`: `F < 0` for `y`
+in `[Ylo, lo]`, `F > 0` for `y` in `[hi, Yhi]`, and the divided difference of
+`F` in `y` is positive for any two values in `[lo, hi]`. The sign change puts
+every closure in the band; the slope makes it unique. Using a divided difference
+rather than a derivative is what keeps it out of real analysis: the identity is
+algebra, so no mean value theorem is needed. Newton's method is in the Python
+search only, to solve the closure at sample builds and choose the band.
+
+**Why a second interval bound was needed.** The four-bar's closure, expanded,
+has large terms that cancel. Plain interval evaluation treats each appearance
+of a variable as independent, so its error is first order in the box, and near
+the band's edge, where the margin is one resolution step, no feasible number of
+splits closes that gap. The centred bound evaluates exactly at the centre and
+bounds the change one coordinate at a time with divided differences, which
+makes the error a product of two widths. With it the four-bar certifies in 60
+leaf boxes. Without it the search gave up. Big trees are checked by the kernel in pieces
+of at most 12 leaves, each its own declaration, and joined with
+`Interval.checkPosC_split`; that holds the kernel's peak memory near 6 GB where
+checking the toggle's largest tree at once needed 9 GB. The pieces are private lemmas and are not
+counted as theorems.
+
+**What it does not model.** One unknown per loop. A loop with several coupled
+unknowns, a four-bar's coupler and rocker angles together for example, has to
+be reduced to one residual first (Freudenstein's equation does that for the
+four-bar), because the multi-dimensional Newton test is not mechanized. The
+branch is the user's statement and the examples' numbers are illustrative.
+Angles enter through half-angle tangents as in Stage 1F, rounded by the Python
+bridge, and the output angle is read back through `atan` in Python.
+
 ## Prior art: first formalization, long-known result
 
 No formalization of worst-case tolerance stack-up, GD&T or ASME Y14.5 in a proof
@@ -360,8 +425,9 @@ was worth anything:
   MMC and RFS, floating fasteners and parts, datum feature shift on a single
   datum feature, and composite frames, Stage 1E lets floating parts turn, and
   Stage 1F certifies 2D vector loops with angles when the closure has a
-  closed-form solution, and Stage 1G gives the exact condition for floating
-  patterns of any size under slides. Rotation is mechanized exactly for two
+  closed-form solution, Stage 1G gives the exact condition for floating
+  patterns of any size under slides, and Stage 1H certifies loops with one
+  unknown and no closed form. Rotation is mechanized exactly for two
   features only, and there is no LMC and no full datum reference frame.
   ASME Y14.5 proper is a much larger effort and is deliberately out of scope.
 - **The RSS test is spread-only.** It compares RSS spread to window width and
@@ -456,9 +522,10 @@ between "move the nominal" and "you need tighter parts".
 ## Next
 
 For geometric tolerancing, in order of value: the any-size pattern rule with
-rotation mechanized (Stage 1G proves it for slides); vector
-loops whose closure has no closed form (an implicit solve, certified by a
-Newton-style residual bound); and full datum reference frames. See [../docs/ROADMAP.md](../docs/ROADMAP.md), item 9.
+rotation mechanized (Stage 1G proves it for slides); loops with several
+coupled unknowns (Stage 1H does one unknown; several need the
+multi-dimensional Newton test, which the centred bound of Stage 1H is the first
+half of); and full datum reference frames. See [../docs/ROADMAP.md](../docs/ROADMAP.md), item 9.
 
 Across the wider brief: Stage 1(B) is the dimensional-consistency checker, which reuses this
 same shape: a decidable predicate, a soundness theorem, a Python companion.

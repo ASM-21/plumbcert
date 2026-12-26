@@ -395,5 +395,119 @@ namespace Audit
 /-- info: 'TolStack.PatternExamples.coverLooser_blocked' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TolStack.PatternExamples.coverLooser_blocked
+
+/-! ## Stage 1H: implicit loops -/
+
+/-- info: 'TolStack.Interval.Expr.dd_identity' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Interval.Expr.dd_identity
+
+/-- info: 'TolStack.Interval.Expr.evalS_subst' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Interval.Expr.evalS_subst
+
+/-- info: 'TolStack.Interval.centred_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Interval.centred_sound
+
+/-- info: 'TolStack.Interval.checkPosC_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Interval.checkPosC_sound
+
+/-- info: 'TolStack.Implicit.Loop.facts_of_check' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Implicit.Loop.facts_of_check
+
+/-- info: 'TolStack.Implicit.Loop.closure_mem_band' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Implicit.Loop.closure_mem_band
+
+/-- info: 'TolStack.Implicit.Loop.bracket' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Implicit.Loop.bracket
+
+/-- info: 'TolStack.Implicit.Loop.mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Implicit.Loop.mono
+
+/-- info: 'TolStack.Implicit.Loop.closure_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Implicit.Loop.closure_unique
+
+/-- info: 'TolStack.Implicit.Loop.closure_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Implicit.Loop.closure_lt
+
+/-- info: 'TolStack.Implicit.Loop.closure_gt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Implicit.Loop.closure_gt
+
+/-- info: 'TolStack.Implicit.Loop.closure_mem_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Implicit.Loop.closure_mem_window
+
+/-- info: 'TolStack.Implicit.Loop.band_int' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Implicit.Loop.band_int
+
+/-- info: 'TolStack.ImplicitExamples.fourbar_band' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.ImplicitExamples.fourbar_band
+
+/-- info: 'TolStack.ImplicitExamples.fourbar_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.ImplicitExamples.fourbar_unique
+
+/-- info: 'TolStack.ImplicitExamples.fourbar_lo_attained' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.ImplicitExamples.fourbar_lo_attained
+
+/-- info: 'TolStack.ImplicitExamples.fourbar_hi_attained' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.ImplicitExamples.fourbar_hi_attained
+
+/-- info: 'TolStack.ImplicitExamples.fourbar_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.ImplicitExamples.fourbar_window
+
+/-- info: 'TolStack.ImplicitExamples.toggle_band' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.ImplicitExamples.toggle_band
+
+/-- info: 'TolStack.ImplicitExamples.toggle_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.ImplicitExamples.toggle_unique
+
+/-- info: 'TolStack.ImplicitExamples.toggle_hi_attained' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.ImplicitExamples.toggle_hi_attained
+
+/-- info: 'TolStack.ImplicitExamples.toggle_linearized_misses_hi' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.ImplicitExamples.toggle_linearized_misses_hi
+
+/-- info: 'TolStack.ImplicitExamples.toggle_window_fails' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.ImplicitExamples.toggle_window_fails
+
+/-- info: 'TolStack.ImplicitExamples.cam_band' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.ImplicitExamples.cam_band
+
+/-- info: 'TolStack.ImplicitExamples.cam_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.ImplicitExamples.cam_unique
+
+/-- info: 'TolStack.ImplicitExamples.cam_lo_attained' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.ImplicitExamples.cam_lo_attained
+
+/-- info: 'TolStack.ImplicitExamples.cam_hi_attained' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.ImplicitExamples.cam_hi_attained
+
+/-- info: 'TolStack.ImplicitExamples.cam_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.ImplicitExamples.cam_window
 end Audit
 end TolStack

@@ -86,12 +86,26 @@ position when it fails. A three-dowel cover that the per-fit rule rejects is
 proved to always go on, with no slack. Rotation for three or more features is
 still only argued on paper.
 
+**A seventh stage for tolstack.** Stage 1H (67 theorems) certifies loops
+whose closure has no closed form, such as a four-bar's rocker angle or a
+follower on an eccentric cam, from the closure residual alone. The certificate
+is the one-dimensional interval Newton test with a divided difference in place
+of the derivative, so it stays algebraic: every closure on the branch is proved
+inside the band and unique there, and witness builds show each end attained to
+two resolution steps or better. The four-bar would not certify with plain
+interval bounds, whose error is first order in the box; a centred bound, proved
+by telescoping divided differences, makes it second order, and the four-bar then
+certifies in 60 leaf boxes. With the crank where the rocker bottoms out, a
+kernel-checked build closes 0.0076° above the linearized top. Existence of a
+closure for a real build rests on the intermediate value theorem, which is a
+paper step.
+
 ## What is genuinely done
 
-Five Lean developments, 458 theorems, no `sorry`, no axioms beyond the standard
+Five Lean developments, 525 theorems, no `sorry`, no axioms beyond the standard
 three, no dependencies including mathlib. Every checker is proved sound, and
-every one except the Stage 1F interval splitter is also constructively
-complete, so rejections return the counterexample; the splitter's bands carry
+every one except the Stage 1F and 1H interval splitters is also constructively
+complete, so rejections return the counterexample; the splitters' bands carry
 witness builds instead. Every
 generated certificate is regenerated and diffed by the gate. Every quoted figure
 in the prose is recomputed from the tools. Three prose guards and the axiom gate

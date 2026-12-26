@@ -150,6 +150,34 @@ that the post is modelled as rigid and the tilt tolerance as an angle range.
 
 ---
 
+## C4b. The same miss for a loop with no closed form
+
+**Claim.** At a toggle position the linearized estimate for a four-bar's rocker
+angle misses an in-tolerance build, though the loop has no closed-form output to
+linearize.
+
+**Rests on.** C1, C2.
+
+**Reproduce.** `cd tolstack/python && python3 -m tolstack ../examples/toggle_implicit.json`
+
+**Evidence.** With the crank where the rocker reaches its lowest position, the
+rocker angle does not change to first order with the crank, so a linearized
+stack (implicit-function sensitivities at the box centre) gives the crank's ±1°
+almost no weight and reports 74.3121° as the top of the band.
+`TolStack.ImplicitExamples.toggle_linearized_misses_hi` proves an in-tolerance
+build's closure lies above that, and `toggle_hi_attained` puts it above 74.3197°.
+`toggle_window_fails` proves a 74.315° limit, which the estimate passes, is not
+met. The band itself is `toggle_band`, and `toggle_unique` shows the linkage has
+one configuration on the branch for every build. An independent atan2 solve of
+the same linkage, in the test suite, agrees.
+
+**What would falsify it.** Nothing, given the definitions; it depends on the
+links being rigid with ideal pins, the branch being the open configuration, and
+the existence of a closure for real builds, which follows from the proved sign
+change by the intermediate value theorem on paper.
+
+---
+
 ## C5. gridcert's sensitivity rows are derived, not asserted
 
 **Claim.** Each PTDF row entry is checked against a zero-residual solution of the

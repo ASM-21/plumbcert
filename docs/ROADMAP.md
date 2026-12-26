@@ -87,11 +87,16 @@ whose closure has a closed form (1F): angles through half-angle tangents,
 bands proved by interval splitting at every rational point, ends attained by
 witness builds, and a checked build that a linearized worst case misses. Then the exact
 condition for floating patterns of any size under slides (1G): the two-feature
-rule applied to every pair. Still open, in order of value: (a) that any-size
-result with rotation mechanized (the paper argument goes through Stage 1E's
-two-feature results); (b) vector loops with no closed-form closure,
-which need a certified implicit solve (a Newton-style residual bound, the same
-machinery item 12 needs); (c) full datum reference frames, plane plus two
+rule applied to every pair. Then loops with no closed-form closure (1H): one
+unknown given by a closure residual, certified by the one-dimensional interval
+Newton test with divided differences, so existence (by a sign change, then the
+intermediate value theorem on paper), uniqueness and the band are proved with no
+real analysis, plus a centred interval bound that makes leaf error second order.
+Still open, in order of value: (a) that any-size result with rotation
+mechanized (the paper argument goes through Stage 1E's two-feature results);
+(b) loops with several coupled unknowns, which need the multi-dimensional form
+of the Newton test (a Krawczyk-style check; the centred bound is its first half,
+and item 12 needs the same); (c) full datum reference frames, plane plus two
 features, with secondary datum shift. Full ASME Y14.5 is a research programme, not a sprint, and should be
 described that way.
 

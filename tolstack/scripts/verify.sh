@@ -48,6 +48,13 @@ else
   python3 scripts/gen_loops.py --check
 fi
 
+echo "==> Stage 1H implicit-loop modules current with the solver"
+if [ -n "${PLUMBCERT_MUTATING:-}" ]; then
+  echo "    skipped under mutation testing (the diff would kill every mutant)"
+else
+  python3 scripts/gen_implicit.py --check
+fi
+
 echo "==> python tests"
 (cd python && python3 -m unittest discover -s tests -t . -q)
 
@@ -71,6 +78,14 @@ for j in clutch_loop vblock_loop; do
 done
 if (cd python && python3 -m tolstack --quiet ../examples/tilt_post.json); then
   echo "FAIL: tilt_post.json should fail its window"; exit 1
+fi
+
+echo "==> CLI on the Stage 1H implicit loops (toggle must FAIL: linearization misses it)"
+for j in fourbar_implicit cam_implicit; do
+  (cd python && python3 -m tolstack --quiet "../examples/$j.json")
+done
+if (cd python && python3 -m tolstack --quiet ../examples/toggle_implicit.json); then
+  echo "FAIL: toggle_implicit.json should fail its window"; exit 1
 fi
 
 echo

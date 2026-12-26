@@ -16,3 +16,8 @@ import TolStack.LoopExamples
 import TolStack.LoopFindings
 import TolStack.Pattern
 import TolStack.PatternExamples
+import TolStack.Divided
+import TolStack.Centered
+import TolStack.Implicit
+import TolStack.ImplicitCerts
+import TolStack.ImplicitExamples

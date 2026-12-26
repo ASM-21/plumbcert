@@ -8,13 +8,15 @@
     python -m tolstack examples/flange_datum.json     # datum feature shift at MMB
     python -m tolstack examples/vblock_loop.json      # 2D vector loop with an angle
     python -m tolstack examples/cover_three_dowels.json  # floating pattern, any size, exact
+    python -m tolstack examples/fourbar_implicit.json    # loop with no closed-form closure
 
 Exit code is 1 when the worst-case check fails, so this drops straight into CI
 on a drawing change. A JSON file with "type": "position_fit" is checked as a
 pin-in-hole position fit instead of a 1D stack; "float_fit", "composite_mate"
 and "datum_joint" are the Stage 1D joint checks; "vector_loop" is the Stage 1F
 nonlinear loop check, certified by interval splitting; "pattern_mate" is the
-Stage 1G exact check for a floating pattern of any size.
+Stage 1G exact check for a floating pattern of any size; "implicit_loop" is the
+Stage 1H check for a loop closed by a residual with no closed-form solution.
 """
 
 from __future__ import annotations
@@ -26,7 +28,7 @@ from pathlib import Path
 
 from .io import load_stack, stack_to_lean
 from .model import mm, report
-from . import joints, loop, pattern, position
+from . import implicit, joints, loop, pattern, position
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -45,6 +47,8 @@ def main(argv: list[str] | None = None) -> int:
         return _main_loop(loop.parse_loop(data), args)
     if pattern.is_pattern(data):
         return _main_pattern(pattern.parse_pattern(data), args)
+    if implicit.is_implicit(data):
+        return _main_implicit(implicit.parse_implicit(data), args)
 
     s, lo, hi = load_stack(args.stack)
     ok = s.fits_within(lo, hi)
@@ -135,6 +139,21 @@ def _main_loop(L: "loop.Loop", args: argparse.Namespace) -> int:
         print("PASS" if ok else "FAIL")
         return 0 if ok else 1
     print(loop.report(L))
+    return 0 if ok else 1
+
+
+def _main_implicit(L: "implicit.ImplicitLoop", args: argparse.Namespace) -> int:
+    L.certify()
+    ok = L.ok()
+    if args.lean:
+        out = Path(args.lean)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(implicit.implicit_to_lean(L))
+        print(f"wrote {out}")
+    if args.quiet:
+        print("PASS" if ok else "FAIL")
+        return 0 if ok else 1
+    print(implicit.report(L))
     return 0 if ok else 1
 
 

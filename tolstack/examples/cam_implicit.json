@@ -1,0 +1,61 @@
+{
+  "type": "implicit_loop",
+  "name": "follower lift on an eccentric cam",
+  "note": "A circular disc cam of radius R, mounted with eccentricity e, turns to angle theta; a roller of radius r on a translating follower, offset s from the cam axis, rides on it. Follower height y solves (s - e cos theta)^2 + (y - e sin theta)^2 = (R + r)^2, written through t = S tan(theta/2) and multiplied through by (S^2 + t^2)^2. The height involves a square root. Branch: roller above the disc centre. Illustrative numbers.",
+  "vars": [
+    {
+      "name": "R",
+      "label": "cam radius",
+      "nominal": 30000,
+      "lowDev": -10,
+      "upDev": 10
+    },
+    {
+      "name": "r",
+      "label": "roller radius",
+      "nominal": 8000,
+      "lowDev": -5,
+      "upDev": 5
+    },
+    {
+      "name": "e",
+      "label": "eccentricity",
+      "nominal": 5000,
+      "lowDev": -10,
+      "upDev": 10
+    },
+    {
+      "name": "s",
+      "label": "follower offset",
+      "nominal": 3000,
+      "lowDev": -20,
+      "upDev": 20
+    },
+    {
+      "name": "t",
+      "label": "cam angle",
+      "kind": "angle",
+      "scale": 1000000,
+      "nominal_deg": 60.0,
+      "lowDev_deg": -0.5,
+      "upDev_deg": 0.5
+    }
+  ],
+  "unknown": {
+    "name": "y",
+    "label": "follower height",
+    "kind": "length",
+    "branch": {
+      "lo": 35000,
+      "hi": 50000
+    }
+  },
+  "constants": {
+    "S": 1000000
+  },
+  "residual": "(s*(S*S + t*t) - e*(S*S - t*t))**2 + (y*(S*S + t*t) - 2*e*S*t)**2 - (R + r)**2*(S*S + t*t)**2",
+  "window": {
+    "lo": 42250,
+    "hi": 42420
+  }
+}
