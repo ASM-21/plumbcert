@@ -1,0 +1,13 @@
+{
+  "type": "vector_loop",
+  "name": "tilted support post, height of the top",
+  "note": "A post of length L stands on a base and may tilt up to 1 degree either way. Its top is at h = L cos(theta) = L (1 - t^2) / (1 + t^2), t = tan(theta/2). Linearizing at the square position gives the angle zero effect.",
+  "constants": {"S": 1000000},
+  "vars": [
+    {"name": "L", "label": "post length", "nominal": 100000, "lowDev": -10, "upDev": 10},
+    {"name": "T", "label": "tilt", "kind": "angle", "nominal_deg": 0, "lowDev_deg": -1, "upDev_deg": 1, "scale": 1000000}
+  ],
+  "output": {"num": "L * (S * S - T * T)", "den": "S * S + T * T"},
+  "resolution": 1,
+  "window": {"lo": 99980, "hi": 100010}
+}

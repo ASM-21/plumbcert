@@ -1,0 +1,75 @@
+{
+  "type": "coupled_loop",
+  "name": "four-bar coupler and rocker angles",
+  "note": "The crank-rocker four-bar of fourbar_implicit.json with both the coupler angle theta3 and the rocker angle theta4 unknown. The loop closes when a e^(i theta2) + b e^(i theta3) - c e^(i theta4) - d = 0: the real and imaginary parts, written through half-angle tangents t = S tan(theta/2) and multiplied through by (S^2 + t2^2)(S^2 + t3^2)(S^2 + t4^2). Both residuals involve both unknowns. Open branch. Illustrative numbers.",
+  "vars": [
+    {
+      "name": "a",
+      "label": "crank",
+      "nominal": 20000,
+      "lowDev": -20,
+      "upDev": 20
+    },
+    {
+      "name": "b",
+      "label": "coupler",
+      "nominal": 60000,
+      "lowDev": -20,
+      "upDev": 20
+    },
+    {
+      "name": "c",
+      "label": "rocker",
+      "nominal": 45000,
+      "lowDev": -20,
+      "upDev": 20
+    },
+    {
+      "name": "d",
+      "label": "ground",
+      "nominal": 55000,
+      "lowDev": -20,
+      "upDev": 20
+    },
+    {
+      "name": "t2",
+      "label": "crank angle",
+      "kind": "angle",
+      "scale": 1000000,
+      "nominal_deg": 90.0,
+      "lowDev_deg": -0.25,
+      "upDev_deg": 0.25
+    }
+  ],
+  "unknowns": [
+    {
+      "name": "t3",
+      "label": "coupler angle",
+      "scale": 1000000,
+      "branch_deg": {
+        "lo": 10.0,
+        "hi": 40.0
+      }
+    },
+    {
+      "name": "t4",
+      "label": "rocker angle",
+      "scale": 1000000,
+      "branch_deg": {
+        "lo": 75.0,
+        "hi": 105.0
+      }
+    }
+  ],
+  "guess_deg": [
+    24.6,
+    90.6
+  ],
+  "constants": {
+    "S": 1000000
+  },
+  "residuals": [
+    "a*(S*S - t2*t2)*(S*S + t3*t3)*(S*S + t4*t4) + b*(S*S - t3*t3)*(S*S + t2*t2)*(S*S + t4*t4) - c*(S*S - t4*t4)*(S*S + t2*t2)*(S*S + t3*t3) - d*(S*S + t2*t2)*(S*S + t3*t3)*(S*S + t4*t4)",
+    "a*(2*S*t2)*(S*S + t3*t3)*(S*S + t4*t4) + b*(2*S*t3)*(S*S + t2*t2)*(S*S + t4*t4) - c*(2*S*t4)*(S*S + t2*t2)*(S*S + t3*t3)"
+  ]
+}

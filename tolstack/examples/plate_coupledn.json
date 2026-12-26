@@ -1,0 +1,124 @@
+{
+  "type": "coupled_loop_n",
+  "name": "plate located on three pins",
+  "note": "A rectangular plate pushed into a 3-2-1 nest: its bottom edge rests on pins A and B, its left edge on pin C, all 6 mm pins in drilled holes. Unknowns: the plate corner (x, y) and its rotation theta, as t = S tan(theta/2), S = 10^6. With c = S^2 - t^2 and s = 2 S t, the bottom edge touches a pin P of radius r when -s (Px - x) + c (Py - y) + r (S^2 + t^2) = 0, and the left edge touches pin C when c (Cx - x) + s (Cy - y) + rc (S^2 + t^2) = 0. Every residual involves all three unknowns. Pin positions +-10 um, pin radii +-2 um. Illustrative numbers.",
+  "constants": {
+    "S": 1000000
+  },
+  "vars": [
+    {
+      "name": "Ax",
+      "label": "pin A x",
+      "nominal": 20000,
+      "lowDev": -10,
+      "upDev": 10
+    },
+    {
+      "name": "Ay",
+      "label": "pin A y",
+      "nominal": -3000,
+      "lowDev": -10,
+      "upDev": 10
+    },
+    {
+      "name": "ra",
+      "label": "pin A radius",
+      "nominal": 3000,
+      "lowDev": -2,
+      "upDev": 2
+    },
+    {
+      "name": "Bx",
+      "label": "pin B x",
+      "nominal": 80000,
+      "lowDev": -10,
+      "upDev": 10
+    },
+    {
+      "name": "By",
+      "label": "pin B y",
+      "nominal": -3000,
+      "lowDev": -10,
+      "upDev": 10
+    },
+    {
+      "name": "rb",
+      "label": "pin B radius",
+      "nominal": 3000,
+      "lowDev": -2,
+      "upDev": 2
+    },
+    {
+      "name": "Cx",
+      "label": "pin C x",
+      "nominal": -3000,
+      "lowDev": -10,
+      "upDev": 10
+    },
+    {
+      "name": "Cy",
+      "label": "pin C y",
+      "nominal": 30000,
+      "lowDev": -10,
+      "upDev": 10
+    },
+    {
+      "name": "rc",
+      "label": "pin C radius",
+      "nominal": 3000,
+      "lowDev": -2,
+      "upDev": 2
+    }
+  ],
+  "unknowns": [
+    {
+      "name": "x",
+      "label": "corner x",
+      "branch": {
+        "lo": -500,
+        "hi": 500
+      }
+    },
+    {
+      "name": "y",
+      "label": "corner y",
+      "branch": {
+        "lo": -500,
+        "hi": 500
+      }
+    },
+    {
+      "name": "t",
+      "label": "rotation",
+      "scale": 1000000,
+      "branch_deg": {
+        "lo": -1.0,
+        "hi": 1.0
+      }
+    }
+  ],
+  "guess": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "band_hint": [
+    [
+      -24,
+      25
+    ],
+    [
+      -21,
+      21
+    ],
+    [
+      -201,
+      201
+    ]
+  ],
+  "residuals": [
+    "(-(2*S*t))*(Ax - x) + (S*S - t*t)*(Ay - y) + ra*(S*S + t*t)",
+    "(-(2*S*t))*(Bx - x) + (S*S - t*t)*(By - y) + rb*(S*S + t*t)",
+    "(S*S - t*t)*(Cx - x) + (2*S*t)*(Cy - y) + rc*(S*S + t*t)"
+  ]
+}

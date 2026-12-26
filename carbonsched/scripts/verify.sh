@@ -13,6 +13,11 @@ fi
 echo "    none"
 
 echo "==> regenerate certificates and check the committed Lean matches"
+if [ -n "${PLUMBCERT_MUTATING:-}" ]; then
+  # Regenerating would overwrite the mutant with the solver's output, so every
+  # mutant would be "killed" by the diff and none by a theorem.
+  echo "    skipped under mutation testing"
+else
 cp CarbonSched/Examples.lean /tmp/carbonsched_before.lean
 (cd python && python3 -m carbonsched ../examples/scenarios.json --lean ../CarbonSched/Examples.lean >/dev/null)
 if ! diff -q /tmp/carbonsched_before.lean CarbonSched/Examples.lean >/dev/null; then
@@ -21,6 +26,7 @@ if ! diff -q /tmp/carbonsched_before.lean CarbonSched/Examples.lean >/dev/null; 
   exit 1
 fi
 echo "    certificates unchanged"
+fi
 
 echo "==> rebuild the regenerated module"
 lake build CarbonSched.Examples

@@ -1,0 +1,62 @@
+{
+  "type": "implicit_loop",
+  "name": "four-bar rocker angle",
+  "note": "Crank-rocker four-bar: crank a, coupler b, rocker c, ground d (um); crank angle theta2 drives rocker angle theta4. Freudenstein closure, written through half-angle tangents t = S tan(theta/2) and multiplied through by (S^2 + t2^2)(S^2 + t4^2). The output is a root of a quadratic in t4, so it has no closed form as a ratio of polynomials. Open branch. Illustrative numbers.",
+  "vars": [
+    {
+      "name": "a",
+      "label": "crank",
+      "nominal": 20000,
+      "lowDev": -20,
+      "upDev": 20
+    },
+    {
+      "name": "b",
+      "label": "coupler",
+      "nominal": 60000,
+      "lowDev": -20,
+      "upDev": 20
+    },
+    {
+      "name": "c",
+      "label": "rocker",
+      "nominal": 45000,
+      "lowDev": -20,
+      "upDev": 20
+    },
+    {
+      "name": "d",
+      "label": "ground",
+      "nominal": 55000,
+      "lowDev": -20,
+      "upDev": 20
+    },
+    {
+      "name": "t2",
+      "label": "crank angle",
+      "kind": "angle",
+      "scale": 1000000,
+      "nominal_deg": 90.0,
+      "lowDev_deg": -0.25,
+      "upDev_deg": 0.25
+    }
+  ],
+  "unknown": {
+    "name": "t4",
+    "label": "rocker angle",
+    "kind": "angle",
+    "scale": 1000000,
+    "branch_deg": {
+      "lo": 70.0,
+      "hi": 110.0
+    }
+  },
+  "constants": {
+    "S": 1000000
+  },
+  "residual": "(a*a + c*c + d*d - b*b)*(S*S + t2*t2)*(S*S + t4*t4) + 2*d*c*(S*S - t4*t4)*(S*S + t2*t2) - 2*a*d*(S*S - t2*t2)*(S*S + t4*t4) - 2*a*c*((S*S - t2*t2)*(S*S - t4*t4) + 4*S*S*t2*t4)",
+  "window": {
+    "lo_deg": 90.2,
+    "hi_deg": 91.0
+  }
+}

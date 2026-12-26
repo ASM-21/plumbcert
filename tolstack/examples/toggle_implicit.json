@@ -1,0 +1,62 @@
+{
+  "type": "implicit_loop",
+  "name": "four-bar rocker angle at toggle",
+  "note": "The same crank-rocker four-bar, with the crank at the angle where the rocker reaches its lowest position (crank and coupler folded in line). There the rocker angle does not change to first order with the crank angle, so a linearized stack drops the crank tolerance entirely. Illustrative numbers.",
+  "vars": [
+    {
+      "name": "a",
+      "label": "crank",
+      "nominal": 20000,
+      "lowDev": -20,
+      "upDev": 20
+    },
+    {
+      "name": "b",
+      "label": "coupler",
+      "nominal": 60000,
+      "lowDev": -20,
+      "upDev": 20
+    },
+    {
+      "name": "c",
+      "label": "rocker",
+      "nominal": 45000,
+      "lowDev": -20,
+      "upDev": 20
+    },
+    {
+      "name": "d",
+      "label": "ground",
+      "nominal": 55000,
+      "lowDev": -20,
+      "upDev": 20
+    },
+    {
+      "name": "t2",
+      "label": "crank angle",
+      "kind": "angle",
+      "scale": 1000000,
+      "nominal_deg": 32.8,
+      "lowDev_deg": -1.0,
+      "upDev_deg": 1.0
+    }
+  ],
+  "unknown": {
+    "name": "t4",
+    "label": "rocker angle",
+    "kind": "angle",
+    "scale": 1000000,
+    "branch_deg": {
+      "lo": 60.0,
+      "hi": 90.0
+    }
+  },
+  "constants": {
+    "S": 1000000
+  },
+  "residual": "(a*a + c*c + d*d - b*b)*(S*S + t2*t2)*(S*S + t4*t4) + 2*d*c*(S*S - t4*t4)*(S*S + t2*t2) - 2*a*d*(S*S - t2*t2)*(S*S + t4*t4) - 2*a*c*((S*S - t2*t2)*(S*S - t4*t4) + 4*S*S*t2*t4)",
+  "window": {
+    "lo_deg": 74.0,
+    "hi_deg": 74.315
+  }
+}

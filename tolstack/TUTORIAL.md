@@ -197,12 +197,50 @@ after a 1.15° turn and cannot be placed by any slide. So for patterns of three
 or more features the tool's any-size checks stay sufficient conditions, and a
 slide-only verdict can be pessimistic.
 
+## A loop with an angle (Stage 1F)
+
+A Ø20.000 ± 0.005 mm cylinder rests in a V-block whose included angle is
+90° ± 0.5°. How high can the top of the cylinder sit above the V's vertex?
+
+**By hand.** With half-angle α, the centre sits `r / sin α` above the vertex, so
+the top is at `H = r (1 + 1/sin α)`. H grows with r and shrinks as α opens, so
+the extremes are at corners: the largest cylinder in the sharpest V, and the
+smallest in the widest.
+
+| Build | r (mm) | α | H (mm) |
+|---|---|---|---|
+| low | 9.9975 | 45.25° | 24.0748 |
+| high | 10.0025 | 44.75° | 24.2103 |
+
+A linearized analysis instead adds `|∂H/∂r| Δr + |∂H/∂α| Δα` to the nominal
+24.1421 mm. Here that gives a high of 24.2099 mm, about 0.4 µm short of the
+corner, because `1/sin α` curves. That is small here. At a stationary point it is
+not: the tilted post example in the README loses 15 µm the same way.
+
+**With the tool.**
+
+```bash
+cd python && python3 -m tolstack ../examples/vblock_loop.json
+```
+```
+  certified     : [24.0740 mm, 24.2110 mm]
+  linearized    : [24.0743 mm, 24.2099 mm]  (estimate, not a bound)
+```
+
+The certified band is proved at every rational point of the tolerance box, not
+just the corners you thought to check, and the tool would have found the worst
+point even if it were inside the box. Each end is also shown attained to within
+1 µm by an in-tolerance build. The angle went in as `t = tan(α/2)`; the box for t
+was rounded outward from 44.75° to 45.25°, which is the one step Lean takes on
+trust from Python.
+
 ## What the proofs do not cover
 
 Placements are translation only in the Stage 1D theorems, and rotation is
 covered exactly only for two features (Stage 1E). Datum references are one feature
 of size each, with no plane-and-two-features reference frame and no secondary
-datum shift. One cross-section, perfect circles, no LMC. The exact results are
+datum shift. Vector loops need a closed-form closure, and their bands are proved
+at rational points with the angle-to-tangent rounding done in Python. One cross-section, perfect circles, no LMC. The exact results are
 for two features; for patterns of any size the theorems are sufficient
 conditions. See the Stage 1D section of [README.md](README.md) for the full
 list, and [../docs/LIMITATIONS.md](../docs/LIMITATIONS.md) for the repository as

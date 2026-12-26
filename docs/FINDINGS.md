@@ -41,6 +41,16 @@ tight-window theorem used constants 350 and 550 that could be changed to yield a
 cannot catch. It is now pinned by `axialGap_tight_window_is_tight`. Recorded
 because a guard that has never found anything is an assumption.
 
+**A gap in the gate, found and closed.** For `gridcert` and `carbonsched` the
+gate regenerates `Examples.lean` from the solver before building it, and fails
+if the result differs from what was committed. Under mutation that step
+overwrote the mutant with the solver's output and then failed on the diff, so
+every mutant was killed without any theorem being consulted, and the earlier
+all-killed result for those two projects showed nothing. Mutation runs now set
+`PLUMBCERT_MUTATING=1`, and the gates skip regeneration under it, so the mutant
+is what gets built. Rerun that way, all 293 `gridcert` literals and all 73
+`carbonsched` literals are still killed, now by the theorems.
+
 **Known slack.** One entry is registered in the script's `EXPECTED_SURVIVORS`
 with its reason: the window constants inside `axialGap_tight_window_fails` are
 an existential over a window strictly inside the reachable interval, so no
@@ -112,6 +122,59 @@ build outside the window.
 
 **What would falsify it.** Nothing; these are the honest ceilings of the two
 methods, and they are load-bearing for how the tools should be used.
+
+---
+
+## C4a. A linearized worst case is not a bound for a loop with angles
+
+**Claim.** The direct linearization estimate for a 2D vector loop can miss an
+in-tolerance build, by 15 µm in a plain example.
+
+**Rests on.** C1, C2.
+
+**Reproduce.** `cd tolstack/python && python3 -m tolstack ../examples/tilt_post.json`
+
+**Evidence.** `TolStack.LoopFindings.tilt_even` proves the tilted-post loop is
+even in the tilt, so its first-order sensitivity at the square position is zero
+and any linearization there reports the shortest post, 99.990 mm, as the low.
+`TolStack.LoopFindings.tilt_linearized_misses` exhibits a post inside the ±1°
+tolerance (rounded inward) below 99.975 mm, and
+`TolStack.LoopExamples.tilt_window_fails` proves the 99.980 mm requirement the
+estimate passes is not met. `TolStack.LoopExamples.tilt_band` certifies the
+true low, 99.974 mm. The engineering point (cosine error is second order and a
+first-order sum cannot see it) is known in the tolerance literature; this is a
+machine-checked instance, like the RSS counterexample.
+
+**What would falsify it.** Nothing, given the definitions; what it depends on is
+that the post is modelled as rigid and the tilt tolerance as an angle range.
+
+---
+
+## C4b. The same miss for a loop with no closed form
+
+**Claim.** At a toggle position the linearized estimate for a four-bar's rocker
+angle misses an in-tolerance build, though the loop has no closed-form output to
+linearize.
+
+**Rests on.** C1, C2.
+
+**Reproduce.** `cd tolstack/python && python3 -m tolstack ../examples/toggle_implicit.json`
+
+**Evidence.** With the crank where the rocker reaches its lowest position, the
+rocker angle does not change to first order with the crank, so a linearized
+stack (implicit-function sensitivities at the box centre) gives the crank's ±1°
+almost no weight and reports 74.3121° as the top of the band.
+`TolStack.ImplicitExamples.toggle_linearized_misses_hi` proves an in-tolerance
+build's closure lies above that, and `toggle_hi_attained` puts it above 74.3197°.
+`toggle_window_fails` proves a 74.315° limit, which the estimate passes, is not
+met. The band itself is `toggle_band`, and `toggle_unique` shows the linkage has
+one configuration on the branch for every build. An independent atan2 solve of
+the same linkage, in the test suite, agrees.
+
+**What would falsify it.** Nothing, given the definitions; it depends on the
+links being rigid with ideal pins, the branch being the open configuration, and
+the existence of a closure for real builds, which follows from the proved sign
+change by the intermediate value theorem on paper.
 
 ---
 
