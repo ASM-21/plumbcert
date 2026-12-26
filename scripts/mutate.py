@@ -90,6 +90,15 @@ def masked_spans(src: str) -> list[tuple[int, int]]:
     out = [(m.start(), m.end()) for m in re.finditer(r"/-.*?-/", src, re.S)]
     out += [(m.start(), m.end()) for m in re.finditer(r"--[^\n]*", src)]
     out += [(m.start(), m.end()) for m in re.finditer(r'"[^"\n]*"', src)]
+    # Piece theorems of a split certificate (`private theorem name_N :
+    # checkPosC ...`). Each restates one sub-box only so the kernel can check
+    # the tree in pieces. The claim is the composite theorem built from them
+    # with `checkPosC_split`, whose statement fixes the real box and is checked
+    # by the kernel. A piece whose sub-box is perturbed still closes, because
+    # both sides of the unification reduce to `true`, so its split points are
+    # search hints like the trees in the *Certs modules, not pinned claims.
+    out += [(m.start(), m.end()) for m in re.finditer(
+        r"private theorem \w+_\d+ : checkPosC.*?:= by decide \+kernel", src, re.S)]
     return out
 
 
