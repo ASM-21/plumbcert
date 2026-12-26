@@ -94,10 +94,21 @@ intermediate value theorem on paper), uniqueness and the band are proved with no
 real analysis, plus a centred interval bound that makes leaf error second order.
 Still open, in order of value: (a) that any-size result with rotation
 mechanized (the paper argument goes through Stage 1E's two-feature results);
-(b) loops with several coupled unknowns, which need the multi-dimensional form
-of the Newton test (a Krawczyk-style check; the centred bound is its first half,
-and item 12 needs the same); (c) full datum reference frames, plane plus two
-features, with secondary datum shift. Full ASME Y14.5 is a research programme, not a sprint, and should be
+(b) full datum reference frames, plane plus two features, with secondary datum
+shift. Then loops with two coupled unknowns (1I): an exclusion tree for the band
+and a slope determinant for uniqueness, with Poincaré–Miranda face conditions
+checked for existence on paper. Then any number of coupled unknowns (1J):
+uniqueness by strict diagonal dominance of the preconditioned slope matrix, the
+Krawczyk-style test, with a checked integer left inverse for the
+preconditioner; worked on a seated ball and a plate in a 3-2-1 nest, three
+unknowns each. Left there: loops near singular configurations, where no
+preconditioner makes the slope matrix dominant (item 12 meets the same limit).
+Then a datum reference frame on fixed pins (1K): `A|B|C` with `B` on a round
+pin and `C` on a diamond pin, so the frame slides and turns with the datum
+sizes, certified by a region checker with integer Karush–Kuhn–Tucker leaf
+weights; worked on a four-hole bracket, where the usual `B`-only datum shift
+allowance accepts a stud that a checked pose blocks. Left there: datum
+features at MMB, tilt out of the plane of `A`, and more than one frame. Full ASME Y14.5 is a research programme, not a sprint, and should be
 described that way.
 
 **10. Non-decimal unit conversions (dimcert).**

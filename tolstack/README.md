@@ -44,7 +44,7 @@ axiom footprint with `#guard_msgs`.
 | The worked example's limits are 0.320 to 0.590 mm and it passes a 0.250 to 0.600 mm window | `Examples.axialGap_bounds`, `Examples.axialGap_in_window` |
 
 Those were 55 theorems and 43 definitions at Stage 1(A); the whole project,
-including Stages 1C to 1H below, is now 321 theorems. No dependencies. Not even
+including Stages 1C to 1K below, is now 484 theorems. No dependencies. Not even
 mathlib.
 
 ## Stage 1C: position tolerances (2D, MMC and RFS)
@@ -390,13 +390,262 @@ of at most 12 leaves, each its own declaration, and joined with
 checking the toggle's largest tree at once needed 9 GB. The pieces are private lemmas and are not
 counted as theorems.
 
-**What it does not model.** One unknown per loop. A loop with several coupled
-unknowns, a four-bar's coupler and rocker angles together for example, has to
-be reduced to one residual first (Freudenstein's equation does that for the
-four-bar), because the multi-dimensional Newton test is not mechanized. The
+**What it does not model.** One unknown per loop. A loop with coupled
+unknowns, a four-bar's coupler and rocker angles together for example, is
+Stage 1I. The
 branch is the user's statement and the examples' numbers are illustrative.
 Angles enter through half-angle tangents as in Stage 1F, rounded by the Python
 bridge, and the output angle is read back through `atan` in Python.
+
+## Stage 1I: loops with two coupled unknowns
+
+Stage 1H needs the loop reduced to one residual in one unknown. A four-bar's
+coupler angle and rocker angle come out of the loop together: the loop's two
+components are two residuals, `F₁ = F₂ = 0`, and each involves both angles.
+Stage 1I certifies both outputs at once, and proves the linkage has one
+configuration on its branch, without eliminating either unknown.
+
+```bash
+cd python && python3 -m tolstack ../examples/fourbar_coupled.json
+```
+```
+  coupler angle : branch 10 to 40 deg
+    certified   : [24.5704 deg, 24.6737 deg]
+  rocker angle  : branch 75 to 105 deg
+    certified   : [90.3927 deg, 90.7665 deg]
+  uniqueness    : one closure per build on the branch
+  attained      : 4 of 4 band ends shown by builds with a Miranda box
+```
+
+| Claim | Theorem |
+|---|---|
+| A split tree with any leaf test puts every point of the box in a passing leaf | `Interval.checkTree_sound` |
+| An exclusion tree (each leaf inside the band, or with a residual or a combination of the two positive on it) proves every closure on the branch lies in the band | `Coupled.Loop2.checkX_sound`, `Coupled.Loop2.closure_mem_band` |
+| Along the two-step path between two closures with the same inputs, each residual's change is `h₁ Gᵢ₁ + h₂ Gᵢ₂` with divided-difference slopes, at one point | `Coupled.Loop2.row` |
+| **One configuration per build.** If the slope determinant keeps one sign on every leaf of a tree over pairs of points in the band, two closures coincide | `Coupled.Loop2.closure_unique`, `Coupled.Loop2.two_by_two` |
+| Integer combinations of the residuals with `det C ≠ 0` vanish exactly where both residuals do | `Coupled.lincomb_zero`, `Coupled.combo_zero_inv` |
+| Poincaré–Miranda face conditions on a box, checked at every rational point of each face | `Coupled.Loop2.miranda_of_check` |
+| Four-bar, crank at 90°: coupler angle in [24.5704°, 24.6737°] and rocker angle in [90.3927°, 90.7665°] for every build, one configuration each | `CoupledExamples.fourbar2_band`, `fourbar2_unique` |
+| Each of the four band ends is reached, to within 4 units of `10⁶ tan(θ/2)` (under 0.0005°), by an in-tolerance build whose Miranda box lies that close to it | `CoupledExamples.fourbar2_miranda_lo1`, `_hi1`, `_lo2`, `_hi2` |
+
+**Band by exclusion.** A tree of splits covers the branch box. Every leaf
+either sits inside the claimed band box or carries one expression, from a
+fixed list of eight, that is positive on it: `±F₁`, `±F₂`, or `±G₁`, `±G₂`,
+where `G = C F` for an integer matrix `C`. Every expression on the list is
+zero at every closure, so no closure is in an excluded leaf. `C` is chosen by
+the Python search as a scaled inverse of the slope matrix at the nominal
+build, so near a closure `G₁` and `G₂` each track one unknown; that is what
+lets the tree cut close to the band's edges. It is a search hint like any split
+point: the kernel only checks the list.
+
+**Uniqueness by a slope determinant.** For two closures `y` and `y'` with the
+same inputs, change the first unknown, then the second. `dd_identity` twice
+writes each residual's total change as `h₁ Gᵢ₁ + h₂ Gᵢ₂` with `h = y' − y`, and
+all four slopes are evaluated at a single point that holds both closures. Both
+changes are zero, so `h` solves a 2 by 2 system whose determinant, bounded by
+interval products, keeps one sign: `h = 0`. This is the two-dimensional
+interval Newton test for uniqueness, with slopes in place of derivatives, so it
+too needs no mean value theorem. For the four-bar the determinant clears on
+the whole band at once, in one leaf.
+
+**Existence is the paper step.** In one dimension a sign change and the
+intermediate value theorem give a closure. In two, the Poincaré–Miranda theorem
+does the same from sign conditions on the faces of a box. Lean checks those
+face conditions for each witness build at every rational point; the theorem
+itself needs the reals. With uniqueness, the closure it gives is the
+configuration. The test suite solves each witness build by geometry and checks
+that its closure lies in its Miranda box.
+
+**Cross-check.** The rocker band agrees with Stage 1H's single-residual
+certificate for the same linkage to within one unit: two different checkers,
+one answer.
+
+**What it does not model.** Two unknowns, not more: the uniqueness step is
+written for a 2 by 2 system. Stage 1J below removes that limit. The
+branch is the user's statement, the numbers are illustrative, and angles go
+through half-angle tangents as in Stage 1F. Checking the example takes the
+kernel about three minutes.
+
+## Stage 1J: loops with any number of coupled unknowns
+
+Stage 1I's uniqueness test is a 2 by 2 interval determinant. It does not
+grow: an n by n determinant of intervals has n! terms, and bounding each term
+on its own throws away how they cancel. So a part's x, y and rotation, or a
+ball's centre in space, had no certificate. Stage 1J certifies a loop with
+any number of residuals in the same number of unknowns, with no determinant
+anywhere in the proof.
+
+```bash
+cd python && python3 -m tolstack ../examples/seat_coupledn.json
+cd python && python3 -m tolstack ../examples/plate_coupledn.json
+```
+
+Two worked examples, each with three unknowns and every residual involving
+all three:
+
+- **A ball seated on three balls**, the classic kinematic seat: a 25 mm ball
+  rests on three 10 mm balls in bored pockets on a 15 mm pitch circle, pockets
+  ±10 µm, ball radii ±2 µm. The seated ball's centre lies in x
+  [-0.0200 mm, 0.0200 mm], y [-0.0220 mm, 0.0220 mm] and height
+  [13.9830 mm, 14.0450 mm] for every build.
+- **A plate in a 3-2-1 nest**: its bottom edge on two 6 mm pins 60 mm apart,
+  its left edge on a third, pins ±10 µm, radii ±2 µm. The plate corner lies
+  in x [-0.0240 mm, 0.0250 mm] and y [-0.0210 mm, 0.0210 mm], and its rotation
+  in [-0.0230 deg, 0.0230 deg], for every build.
+
+| Claim | Theorem |
+|---|---|
+| An exclusion tree (each leaf inside the band box, or with a residual, an integer combination of residuals, or a negative of one, positive on it) proves every closure on the branch lies in the band, for any number of unknowns | `CoupledN.LoopN.checkX_sound`, `CoupledN.LoopN.closure_mem_band` |
+| Moving the unknowns from one closure to another one at a time, each combination's changes telescope to `Σⱼ Sᵢⱼ hⱼ = 0`, with every slope `Sᵢⱼ` read at one point that holds both closures | `CoupledN.LoopN.row_sum`, `CoupledN.LoopN.eval_pre` |
+| **Diagonal dominance forces one closure.** If every row of the interval slope matrix is strictly diagonally dominant, the only solution of those equations is `h = 0` | `CoupledN.dom_zero` |
+| **One configuration per build.** A tree over pairs of band points whose every leaf passes the dominance test proves two closures with the same inputs coincide | `CoupledN.LoopN.closure_unique` |
+| An integer matrix `D` with `D C = s I`, `s ≠ 0`, checked entry by entry, shows the combinations `G = C F` vanish only where every residual does | `CoupledN.LoopN.combo_zero_inv` |
+| Poincaré–Miranda face conditions on a box of any dimension, checked at every rational point of each of its `2n` faces | `CoupledN.LoopN.miranda_of_check` |
+| Seated ball: the centre bands above, one seated position per build, combinations with a checked left inverse | `CoupledNExamples.seat3_band`, `seat3_unique`, `seat3_leftInv` |
+| Plate in the nest: the pose bands above, one pose per build | `CoupledNExamples.plate3_band`, `plate3_unique`, `plate3_leftInv` |
+| Each of the six band ends of each example is reached, to within 1 µm (1 unit of `10⁶ tan(θ/2)`, about 0.0001°, for the rotation), by an in-tolerance build whose Miranda box is that close to it | `CoupledNExamples.seat3_miranda_lo1` to `_hi3`, `plate3_miranda_lo1` to `_hi3` |
+
+**Uniqueness without a determinant.** Take two closures with the same inputs
+and walk from the first to the second one unknown at a time. Each step changes
+a combination `Gᵢ` by `hⱼ Sᵢⱼ`, where `h` is the difference between the closures
+and `Sᵢⱼ` is a divided difference (`dd_identity` from Stage 1H). The steps sum to
+zero, so `h` solves `S h = 0`. Now take the unknown with the largest `|hᵢ|`. Row
+`i` says `|Sᵢᵢ| |hᵢ| ≤ Σⱼ≠ᵢ |Sᵢⱼ| |hⱼ| ≤ (Σⱼ≠ᵢ |Sᵢⱼ|) |hᵢ|`. If the interval
+bounds show `|Sᵢᵢ|` beats that sum, `hᵢ` is zero and so is every other move.
+The raw slope matrix is nowhere near dominant (a test checks this); the
+combinations make it so. `C` is a scaled inverse of the slope matrix at the
+nominal build, so `G = C F` has a slope matrix close to a multiple of the
+identity, and both examples pass the test on the whole band in one leaf. This
+is the interval Newton (Krawczyk) uniqueness test with slopes in place of
+derivatives. All of it is integer arithmetic over `Int`; there is still no
+mean value theorem and no real number in the proof.
+
+**The combinations lose nothing.** Excluding a leaf because some `Gᵢ` is
+positive there is sound because every `Gᵢ` vanishes at a closure. Uniqueness
+and existence go the other way: they are statements about zeros of `G`, and a
+zero of `G` must be a zero of `F`. Lean checks an integer left inverse,
+`D C = s I` with `s ≠ 0` (the adjugate of `C`, reduced by a common factor),
+which makes that exact.
+
+**Existence is the paper step,** as in Stage 1I. Lean checks the
+Poincaré–Miranda face conditions for six witness builds per example, one per
+band end, at every rational point of every face of a small box; the
+Poincaré–Miranda theorem is still a paper step, since it needs the reals. The
+tests solve each witness build by an independent closed form and check that
+its closure lies in its box.
+
+**Cross-checks.** Neither example is solved by the certificate's own
+numerics in the tests. The seated ball is solved by the textbook trilateration
+formula, the plate by a direct pose solve (the bottom edge's angle from the two
+pins, then a 2 by 2 linear solve). At all 1,024 corner builds of the ball and
+all 512 of the plate, and 300 to 400 random builds each, every closure lies in
+the band, and each band end is the extreme corner's closure rounded outward to
+the micrometre: the tightest integer band. The Stage 1I four-bar, rerun
+through the general checker as a loop with two unknowns, gives Stage 1I's
+bands to the unit: two uniqueness tests, one answer.
+
+**Finding the band.** The band in each example file is a `band_hint`, found
+once by `--tighten` (which pulls each end in until no exclusion tree exists)
+and tried first. It is a search hint like a split point. If no certificate
+exists under it, the tool falls back to the sampled band with a margin.
+
+**What it does not model.** The branch box is the user's statement, the
+numbers are illustrative, and the uniqueness test is sufficient, not
+necessary: a loop whose slope matrix cannot be made dominant on the band, such
+as one near a singular configuration, gets no certificate. Checking both
+examples takes the kernel about three minutes, at a peak near 4.5 GB.
+
+## Stage 1K: a datum reference frame on fixed pins
+
+Every stage so far tolerances features from fixed datums. A real part is
+datumed `A|B|C` and then mounted on a fixture, or a mating plate, with a
+fixed round pin in hole `B` and a fixed diamond pin in slot `C`. The pins
+cannot grow to fit each part. A hole `B` larger than its pin lets the part
+slide; a slot `C` wider than its pin lets it turn. So the datum reference
+frame itself moves in the fixture, by an amount that depends on the sizes of
+`B` and `C`, and every pattern hole moves with it. The usual allowance, "add
+hole `B`'s clearance" (datum feature shift), counts the slide and misses the
+turn. Stage 1K proves where the holes land for every conforming part at every
+pose the pins allow.
+
+```bash
+cd python && python3 -m tolstack ../examples/bracket_frame.json
+```
+
+**The worked bracket.** `A` its bottom face, `B` a 10.000 to 10.018 mm hole
+on a 9.990 mm round pin, `C` a 6.000 to 6.012 mm slot 80 mm away on a
+5.990 mm diamond pin, `B` and `C` regardless of material boundary. Four 6.600
+to 6.700 mm clearance holes at (10, ±35) and (70, ±35) mm, position ⌀0.200 at
+MMC to `A|B|C`, virtual condition 6.400 mm. The question: do studs fixed at
+the four basic positions always enter, whatever pose the bracket rattles to?
+
+| Hole | Frame shift (diametral), certified | Attained above | `B`-only allowance | Linear add |
+|---|---|---|---|---|
+| 1 and 3 at (10, ±35) | under 41.20 µm | 41.10 µm | 28.00 µm | 50.75 µm |
+| 2 and 4 at (70, ±35) | under 44.10 µm | 44.00 µm | 28.00 µm | 76.91 µm |
+
+- **A 6.355 mm stud always enters**, at all four holes, for every bracket
+  with `B` and `C` in limits, at every pose, for every conforming hole of any
+  size: 44.10 µm of frame shift plus the stud is 6.3991 mm, inside the 6.400 mm
+  virtual condition by 0.9 µm. The MMC bonus cancels, as in Stage 1C.
+- **A 6.370 mm stud can be blocked.** The `B`-only allowance passes it
+  (0.028 + 6.370 = 6.398 mm, under 6.400), but Lean checks a conforming
+  bracket at its largest `B` and slot, at a pose its pins allow (`B` shifted
+  about (13.08, 4.99) µm and turned about 41 arcseconds), with hole 2 at MMC
+  and its axis at the edge of its zone, where the stud does not go in.
+- Each bound is within 0.1 µm of a pose Lean checks, so it is the true worst
+  case to that resolution. The linear add (the clearance at `B` plus the
+  rotation both clearances allow times the distance from `B`) is safe but
+  33 µm too big at the far holes.
+
+| Claim | Theorem |
+|---|---|
+| **A bound over a region.** A split tree whose leaves carry integer weights `μ ≥ 0`, `λᵢ ≤ 0`, each leaf passing when `μ T + Σ λᵢ gᵢ` is positive on it, proves `T > 0` at every rational point where every `gᵢ ≥ 0` | `Region.Region.checkL_sound`, `Region.Region.pos_of_check` |
+| The rotation `cos θ = (S² − t²)/(S² + t²)`, `sin θ = 2St/(S² + t²)` is rigid, and placing a point then reading it back in the part's frame recovers it | `Frame.rot_norm`, `Frame.body_place` |
+| **Every pose is in the region.** Hole `B` on its pin and slot `C` on its pin, at any sizes in limits, give a point where the three fit constraints hold at the largest sizes | `Frame.feasible_of_fits` |
+| **Where a hole lands.** If the pose moves basic point `(a, b)` by less than `Z / 2`, a hole inside its own zone `z` lands within `(Z + z) / 2` of basic in the fixture | `Frame.lands` |
+| **The stud enters.** If `Z` plus the stud is at most the hole's virtual condition, a stud fixed at basic enters every conforming hole at every pose | `Frame.stud_enters` |
+| Bracket: the four frame-shift bounds, the four landing zones, and four poses within 0.1 µm of each bound | `FrameExamples.bracket_hole1_moves` to `_hole4_moves`, `_lands`, `_attained` |
+| Bracket: the 6.355 mm stud enters at every hole; the 6.370 mm stud passes the `B`-only rule and is blocked | `FrameExamples.bracket_stud635500_hole1` to `_hole4`, `bracket_bOnly_accepts_637000`, `bracket_stud637000_blocked` |
+
+**How the region is certified.** The pose is the frame origin `(x, y)` and
+the rotation `t = S tan(θ/2)`, `S = 10⁸`, in 10 nm units. The poses form a
+region of a box cut out by three polynomial inequalities (`B` on its pin, the
+diamond pin within the slot on each side), not a box. A leaf is passed by the
+target alone where it clears, by one constraint where the leaf lies outside
+the region, or by a combination near the worst pose with weights read off the
+Karush–Kuhn–Tucker conditions at the leaf's centre. The weights are search
+hints: a poor one costs a certificate, never a false one. The four trees have
+2,161 leaves; the kernel checks them in four modules, one hole each, built one
+at a time, in about five minutes at a peak near 5.2 GB.
+
+**What Lean proves, and what is a paper step.** Lean proves the bounds, the
+landing zones and the stud verdicts from the fit conditions, at every
+rational pose, with integer arithmetic only. These are paper steps, stated
+here so they are not mistaken for theorems:
+
+- **2D in the plane of `A`.** Primary `A` seats the part and removes the
+  out-of-plane freedoms. Tilt, perpendicularity of `B` and `C` to `A`, and
+  flatness of `A` are not modelled.
+- **The frame is the axis of `B` and the centre line of `C`**, the reading of
+  Y14.5 for `B` and `C` at RMB. The diamond pin is modelled as touching only
+  across the slot, with the slot long enough that it never bottoms out.
+- **The fixture is perfect.** Pins and studs are round and at basic; only
+  the part's features vary.
+- **The branch.** The part is the right way round, rotation within ±0.5°.
+  The pins hold the actual turn to about 64 arcseconds, so the branch only
+  rules out putting the part on backwards.
+- **Rational to real.** As in every earlier stage, the claims hold at every
+  rational pose; that they hold at every real pose is the usual continuity
+  step.
+
+The tests cross-check the certificate with an independent float model (the
+rotation range at each origin solved by bisection from the slot, not by the
+closed form the search uses): at the largest `B` and slot, scanning hole
+`B`'s clearance circle, the largest move lies between the attained level and
+the bound for every hole; at 4,000 random builds every move is under the
+bound; and at 3,000 random builds with random holes in their zones the
+6.355 mm stud always enters.
 
 ## Prior art: first formalization, long-known result
 
@@ -426,9 +675,12 @@ was worth anything:
   datum feature, and composite frames, Stage 1E lets floating parts turn, and
   Stage 1F certifies 2D vector loops with angles when the closure has a
   closed-form solution, Stage 1G gives the exact condition for floating
-  patterns of any size under slides, and Stage 1H certifies loops with one
-  unknown and no closed form. Rotation is mechanized exactly for two
-  features only, and there is no LMC and no full datum reference frame.
+  patterns of any size under slides, Stage 1H certifies loops with one
+  unknown and no closed form, Stages 1I and 1J loops with any number of coupled
+  unknowns, and Stage 1K one datum reference frame (`A|B|C` on a round pin
+  and a diamond pin, 2D in the plane of `A`). Rotation is mechanized exactly
+  for two features only, and there is no LMC datum and no general datum
+  reference frame.
   ASME Y14.5 proper is a much larger effort and is deliberately out of scope.
 - **The RSS test is spread-only.** It compares RSS spread to window width and
   ignores where nominal sits, matching common practice. Its unsoundness is
@@ -453,6 +705,21 @@ called out as a maintenance risk, and that several libraries named in the brief
 could not be verified as accessible, no-dependencies looked like the better
 trade for a project this size.
 
+**Diagonal dominance, not a determinant (Stage 1J).** Stage 1I proved
+uniqueness for two unknowns with an interval determinant. For three or more,
+the choice was between an interval Gaussian elimination, which would need a
+proof that each pivot step preserves the solution set, and strict diagonal
+dominance after preconditioning, which needs one lemma (`dom_zero`) proved by
+a largest-component argument and a leaf test that is one comparison per row.
+Dominance was chosen: the proof is short, the check is cheap, and the
+preconditioner `C` is untrusted, so a poor one can only cost a certificate,
+never a false one. The price is completeness near singular configurations.
+
+**Band hints are search hints (Stage 1J).** Tightening a band end by end costs
+about a minute per example, too slow for every test and every prose check. The
+example files carry the tightened band as `band_hint`; the gate checks
+independently, against closed forms, that it is the tightest integer band.
+
 **RSS handled by squaring.** Comparing `Σ wᵢ²` against `W²` is exactly
 equivalent to comparing `sqrt(Σ wᵢ²)` against `W` for non-negative `W`, and it
 stays in `Int`. No irrational arithmetic, no rounding, no `native_decide`.
@@ -471,12 +738,16 @@ TolStack/Datum.lean      datum feature shift, datum-located joints, composite fr
 TolStack/DatumExamples.lean  worked M10 joint, cover on dowels, flange on pilot
 TolStack/Rigid.lean      rotation of floating parts: two-feature results exact under any turn
 TolStack/RigidExamples.lean  three-pin part that fits only after a turn
+TolStack/Region.lean     Stage 1K: a bound over a region cut out by inequalities
+TolStack/Frame.lean      Stage 1K: datum frame A|B|C on a round pin and a diamond pin
+TolStack/FrameExamples.lean  Stage 1K bracket (trees in FrameCerts, kernel checks in FrameCheck1 to 4)
 TolStack/Audit.lean      axiom footprint gate (CI)
 python/tolstack/         same model as a working tool, plus JSON -> Lean codegen
 python/tests/            parity tests against the proved numbers, property tests
 examples/axial_gap.json  the worked example
 examples/dowel_fit.json  the worked position fit
 examples/m10_float.json, cover_composite.json, flange_datum.json  Stage 1D joints
+examples/bracket_frame.json  the Stage 1K bracket on a round pin and a diamond pin
 TUTORIAL.md              step-by-step walk through the Stage 1D examples
 scripts/verify.sh        everything above, in one command
 ```
@@ -522,10 +793,11 @@ between "move the nominal" and "you need tighter parts".
 ## Next
 
 For geometric tolerancing, in order of value: the any-size pattern rule with
-rotation mechanized (Stage 1G proves it for slides); loops with several
-coupled unknowns (Stage 1H does one unknown; several need the
-multi-dimensional Newton test, which the centred bound of Stage 1H is the first
-half of); and full datum reference frames. See [../docs/ROADMAP.md](../docs/ROADMAP.md), item 9.
+rotation mechanized (Stage 1G proves it for slides); datum reference frames
+beyond Stage 1K's single `A|B|C` scheme (datum features at MMB, tilt out of
+the plane of `A`); and, for coupled loops, a certificate that degrades gracefully near
+singular configurations, where Stage 1J's dominance test cannot pass. See
+[../docs/ROADMAP.md](../docs/ROADMAP.md), item 9.
 
 Across the wider brief: Stage 1(B) is the dimensional-consistency checker, which reuses this
 same shape: a decidable predicate, a soundness theorem, a Python companion.

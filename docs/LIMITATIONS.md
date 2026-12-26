@@ -81,8 +81,13 @@ rather than adopted silently.
   2D vector loops with angles are certified (Stage 1F) when the closure has a
   closed-form solution `num / den`, and (Stage 1H) when it has one unknown
   given only by a closure residual `F(x, y) = 0` on a branch the user states.
-  Loops with several coupled unknowns are not covered unless reduced to one
-  residual first. For Stage 1H, that a closure exists at all for a real build
+  Loops with two coupled unknowns are certified by Stage 1I, and with any
+  number by Stage 1J (band and one configuration per build). Stage 1J's
+  uniqueness test, diagonal dominance after preconditioning, is sufficient but
+  not necessary, so a loop near a singular configuration gets no certificate.
+  For Stages 1I and 1J, existence of a
+  closure rests on the Poincaré–Miranda theorem applied to face conditions Lean
+  checks, a paper step like the intermediate value theorem in Stage 1H. For Stage 1H, that a closure exists at all for a real build
   follows from the proved sign change by the intermediate value theorem, a
   paper step; the band and uniqueness claims are proved for every closure that
   does exist, at every rational point. Interval splitting is sound but not

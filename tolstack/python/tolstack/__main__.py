@@ -9,6 +9,9 @@
     python -m tolstack examples/vblock_loop.json      # 2D vector loop with an angle
     python -m tolstack examples/cover_three_dowels.json  # floating pattern, any size, exact
     python -m tolstack examples/fourbar_implicit.json    # loop with no closed-form closure
+    python -m tolstack examples/fourbar_coupled.json     # loop with two coupled unknowns
+    python -m tolstack examples/seat_coupledn.json       # loop with any number of coupled unknowns
+    python -m tolstack examples/bracket_frame.json       # part on fixed pins, datum frame A|B|C
 
 Exit code is 1 when the worst-case check fails, so this drops straight into CI
 on a drawing change. A JSON file with "type": "position_fit" is checked as a
@@ -16,7 +19,11 @@ pin-in-hole position fit instead of a 1D stack; "float_fit", "composite_mate"
 and "datum_joint" are the Stage 1D joint checks; "vector_loop" is the Stage 1F
 nonlinear loop check, certified by interval splitting; "pattern_mate" is the
 Stage 1G exact check for a floating pattern of any size; "implicit_loop" is the
-Stage 1H check for a loop closed by a residual with no closed-form solution.
+Stage 1H check for a loop closed by a residual with no closed-form solution;
+"coupled_loop" is the Stage 1I check for a loop with two coupled unknowns;
+"coupled_loop_n" is the Stage 1J check for a loop with any number of them;
+"datum_frame" is the Stage 1K check for a part located A|B|C on a fixed round
+pin and diamond pin, where the frame itself moves with the datum sizes.
 """
 
 from __future__ import annotations
@@ -28,7 +35,7 @@ from pathlib import Path
 
 from .io import load_stack, stack_to_lean
 from .model import mm, report
-from . import implicit, joints, loop, pattern, position
+from . import coupled, coupledn, frame, implicit, joints, loop, pattern, position
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -36,6 +43,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("stack", help="JSON stack definition")
     p.add_argument("--lean", metavar="PATH", help="write a Lean module for this stack")
     p.add_argument("--quiet", action="store_true", help="verdict only")
+    p.add_argument("--tighten", action="store_true",
+                   help="coupled_loop_n: search for the tightest band and print it as a band_hint")
     args = p.parse_args(argv)
 
     data = json.loads(Path(args.stack).read_text())
@@ -49,6 +58,12 @@ def main(argv: list[str] | None = None) -> int:
         return _main_pattern(pattern.parse_pattern(data), args)
     if implicit.is_implicit(data):
         return _main_implicit(implicit.parse_implicit(data), args)
+    if coupled.is_coupled(data):
+        return _main_coupled(coupled.parse_coupled(data), args)
+    if coupledn.is_coupled_n(data):
+        return _main_coupled_n(coupledn.parse_coupled_n(data), args)
+    if frame.is_frame(data):
+        return _main_frame(frame.parse_frame(data), args)
 
     s, lo, hi = load_stack(args.stack)
     ok = s.fits_within(lo, hi)
@@ -154,6 +169,63 @@ def _main_implicit(L: "implicit.ImplicitLoop", args: argparse.Namespace) -> int:
         print("PASS" if ok else "FAIL")
         return 0 if ok else 1
     print(implicit.report(L))
+    return 0 if ok else 1
+
+
+def _main_coupled(L: "coupled.CoupledLoop", args: argparse.Namespace) -> int:
+    L.certify()
+    c = L.certs
+    ok = c["exclusion"] is not None and c["unique"] is not None
+    if args.lean:
+        out = Path(args.lean)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        certs, ex = coupled.example_modules([("loop", L, L.name)], "GeneratedCoupledCerts", "GeneratedCoupled")
+        out.write_text(certs.rstrip() + "\n\n" + ex.split("import TolStack.GeneratedCoupledCerts", 1)[1].lstrip())
+        print(f"wrote {out}")
+    if args.quiet:
+        print("PASS" if ok else "FAIL")
+        return 0 if ok else 1
+    print(coupled.report(L))
+    return 0 if ok else 1
+
+
+def _main_coupled_n(L: "coupledn.CoupledLoopN", args: argparse.Namespace) -> int:
+    c = L.certify(tighten=args.tighten)
+    if args.tighten and c["exclusion"] is not None:
+        print('"band_hint": ' + json.dumps([list(b) for b in c["band"]]))
+    ok = (c["exclusion"] is not None and c["unique"] is not None
+          and coupledn.left_inv_ok(L.C, len(L.F), c["D"], c["s"]))
+    if args.lean:
+        out = Path(args.lean)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        certs, ex = coupledn.example_modules([("loop", L, L.name)], "GeneratedCoupledNCerts", "GeneratedCoupledN")
+        out.write_text(certs.rstrip() + "\n\n" + ex.split("import TolStack.GeneratedCoupledNCerts", 1)[1].lstrip())
+        print(f"wrote {out}")
+    if args.quiet:
+        print("PASS" if ok else "FAIL")
+        return 0 if ok else 1
+    print(coupledn.report(L))
+    return 0 if ok else 1
+
+
+def _main_frame(br: "frame.Bracket", args: argparse.Namespace) -> int:
+    br.certify()
+    ok = frame.ok(br)
+    if args.lean:
+        out = Path(args.lean)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        mods = frame.example_modules([("part", br, br.name)], "GeneratedFrameCerts", "GeneratedFrame",
+                                     check_prefix=None, source=str(args.stack))
+        # one file: the Frame import first, then the trees, then the claims (all
+        # kernel pieces in one process, so allow about 13 GB, or use gen_frame.py's split)
+        certs = mods["GeneratedFrameCerts"].replace("import TolStack.Region\n", "", 1)
+        body = mods["GeneratedFrame"].split("import TolStack.Frame\n", 1)[1]
+        out.write_text("import TolStack.Frame\n\n" + certs.rstrip() + "\n\n" + body.lstrip())
+        print(f"wrote {out}")
+    if args.quiet:
+        print("PASS" if ok else "FAIL")
+        return 0 if ok else 1
+    print(frame.report(br))
     return 0 if ok else 1
 
 

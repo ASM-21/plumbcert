@@ -1,0 +1,19 @@
+{
+  "type": "datum_frame",
+  "name": "bracket on a round pin and a diamond pin",
+  "note": "A machined bracket datumed A|B|C: A its bottom face, B a 10 mm H7-style hole, C a 6 mm slot 80 mm from B along the frame's x axis. Four 6.6 mm clearance holes at position dia 0.2 at MMC to A|B|C, B and C regardless of material boundary. The fixture (or mating plate) has a fixed 9.990 mm round pin in B and a 5.990 mm diamond pin in C, so the frame moves with the sizes of B and C. Studs fixed at the four basic positions must enter at whatever pose the bracket rattles to. Lengths in mm, pattern positions from B in the frame. Illustrative numbers.",
+  "datum_B": {"hole": [10.000, 10.018], "pin": 9.990},
+  "datum_C": {"slot": [6.000, 6.012], "pin": 5.990, "distance": 80.000},
+  "branch_deg": 0.5,
+  "pattern": {
+    "size": [6.600, 6.700],
+    "position": 0.200,
+    "holes": [
+      {"label": "hole 1", "at": [10.0, 35.0]},
+      {"label": "hole 2", "at": [70.0, 35.0]},
+      {"label": "hole 3", "at": [10.0, -35.0]},
+      {"label": "hole 4", "at": [70.0, -35.0]}
+    ]
+  },
+  "studs": [6.355, 6.370]
+}

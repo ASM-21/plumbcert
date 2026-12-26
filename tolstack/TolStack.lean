@@ -21,3 +21,13 @@ import TolStack.Centered
 import TolStack.Implicit
 import TolStack.ImplicitCerts
 import TolStack.ImplicitExamples
+import TolStack.Coupled
+import TolStack.CoupledCerts
+import TolStack.CoupledExamples
+import TolStack.CoupledN
+import TolStack.CoupledNCerts
+import TolStack.CoupledNExamples
+import TolStack.Region
+import TolStack.Frame
+import TolStack.FrameCerts
+import TolStack.FrameExamples

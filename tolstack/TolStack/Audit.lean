@@ -509,5 +509,305 @@ namespace Audit
 /-- info: 'TolStack.ImplicitExamples.cam_window' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TolStack.ImplicitExamples.cam_window
+
+/-! ## Stage 1I: loops with two coupled unknowns -/
+
+/-- info: 'TolStack.Interval.checkTree_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Interval.checkTree_sound
+
+/-- info: 'TolStack.Interval.prod_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Interval.prod_bounds
+
+/-- info: 'TolStack.Coupled.lincomb_zero' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms TolStack.Coupled.lincomb_zero
+
+/-- info: 'TolStack.Coupled.combo_zero_inv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Coupled.combo_zero_inv
+
+/-- info: 'TolStack.Coupled.inBox_of_boxIn' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Coupled.inBox_of_boxIn
+
+/-- info: 'TolStack.Coupled.Loop2.checkX_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Coupled.Loop2.checkX_sound
+
+/-- info: 'TolStack.Coupled.Loop2.row' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Coupled.Loop2.row
+
+/-- info: 'TolStack.Coupled.Loop2.two_by_two' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Coupled.Loop2.two_by_two
+
+/-- info: 'TolStack.Coupled.Loop2.facts_of_parts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Coupled.Loop2.facts_of_parts
+
+/-- info: 'TolStack.Coupled.Loop2.closure_mem_band' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Coupled.Loop2.closure_mem_band
+
+/-- info: 'TolStack.Coupled.Loop2.closure_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Coupled.Loop2.closure_unique
+
+/-- info: 'TolStack.Coupled.Loop2.miranda_of_check' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Coupled.Loop2.miranda_of_check
+
+/-- info: 'TolStack.CoupledExamples.fourbar2_facts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledExamples.fourbar2_facts
+
+/-- info: 'TolStack.CoupledExamples.fourbar2_band' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledExamples.fourbar2_band
+
+/-- info: 'TolStack.CoupledExamples.fourbar2_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledExamples.fourbar2_unique
+
+/-- info: 'TolStack.CoupledExamples.fourbar2_detC' does not depend on any axioms -/
+#guard_msgs in
+#print axioms TolStack.CoupledExamples.fourbar2_detC
+
+/-- info: 'TolStack.CoupledExamples.fourbar2_miranda_lo1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledExamples.fourbar2_miranda_lo1
+
+/-- info: 'TolStack.CoupledExamples.fourbar2_miranda_hi1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledExamples.fourbar2_miranda_hi1
+
+/-- info: 'TolStack.CoupledExamples.fourbar2_miranda_lo2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledExamples.fourbar2_miranda_lo2
+
+/-- info: 'TolStack.CoupledExamples.fourbar2_miranda_hi2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledExamples.fourbar2_miranda_hi2
+
+/-- info: 'TolStack.CoupledN.dom_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledN.dom_zero
+
+/-- info: 'TolStack.CoupledN.comb_eval' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledN.comb_eval
+
+/-- info: 'TolStack.CoupledN.LoopN.checkX_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledN.LoopN.checkX_sound
+
+/-- info: 'TolStack.CoupledN.LoopN.eval_pre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledN.LoopN.eval_pre
+
+/-- info: 'TolStack.CoupledN.LoopN.row_sum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledN.LoopN.row_sum
+
+/-- info: 'TolStack.CoupledN.LoopN.facts_of_parts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledN.LoopN.facts_of_parts
+
+/-- info: 'TolStack.CoupledN.LoopN.closure_mem_band' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledN.LoopN.closure_mem_band
+
+/-- info: 'TolStack.CoupledN.LoopN.closure_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledN.LoopN.closure_unique
+
+/-- info: 'TolStack.CoupledN.LoopN.combo_zero_inv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledN.LoopN.combo_zero_inv
+
+/-- info: 'TolStack.CoupledN.LoopN.miranda_of_check' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledN.LoopN.miranda_of_check
+
+/-- info: 'TolStack.CoupledNExamples.seat3_facts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledNExamples.seat3_facts
+
+/-- info: 'TolStack.CoupledNExamples.seat3_band' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledNExamples.seat3_band
+
+/-- info: 'TolStack.CoupledNExamples.seat3_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledNExamples.seat3_unique
+
+/-- info: 'TolStack.CoupledNExamples.seat3_leftInv' does not depend on any axioms -/
+#guard_msgs in
+#print axioms TolStack.CoupledNExamples.seat3_leftInv
+
+/-- info: 'TolStack.CoupledNExamples.seat3_miranda_lo1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledNExamples.seat3_miranda_lo1
+
+/-- info: 'TolStack.CoupledNExamples.seat3_miranda_hi1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledNExamples.seat3_miranda_hi1
+
+/-- info: 'TolStack.CoupledNExamples.seat3_miranda_lo2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledNExamples.seat3_miranda_lo2
+
+/-- info: 'TolStack.CoupledNExamples.seat3_miranda_hi2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledNExamples.seat3_miranda_hi2
+
+/-- info: 'TolStack.CoupledNExamples.seat3_miranda_lo3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledNExamples.seat3_miranda_lo3
+
+/-- info: 'TolStack.CoupledNExamples.seat3_miranda_hi3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledNExamples.seat3_miranda_hi3
+
+/-- info: 'TolStack.CoupledNExamples.plate3_facts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledNExamples.plate3_facts
+
+/-- info: 'TolStack.CoupledNExamples.plate3_band' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledNExamples.plate3_band
+
+/-- info: 'TolStack.CoupledNExamples.plate3_unique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledNExamples.plate3_unique
+
+/-- info: 'TolStack.CoupledNExamples.plate3_leftInv' does not depend on any axioms -/
+#guard_msgs in
+#print axioms TolStack.CoupledNExamples.plate3_leftInv
+
+/-- info: 'TolStack.CoupledNExamples.plate3_miranda_lo1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledNExamples.plate3_miranda_lo1
+
+/-- info: 'TolStack.CoupledNExamples.plate3_miranda_hi1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledNExamples.plate3_miranda_hi1
+
+/-- info: 'TolStack.CoupledNExamples.plate3_miranda_lo2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledNExamples.plate3_miranda_lo2
+
+/-- info: 'TolStack.CoupledNExamples.plate3_miranda_hi2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledNExamples.plate3_miranda_hi2
+
+/-- info: 'TolStack.CoupledNExamples.plate3_miranda_lo3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledNExamples.plate3_miranda_lo3
+
+/-- info: 'TolStack.CoupledNExamples.plate3_miranda_hi3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.CoupledNExamples.plate3_miranda_hi3
+
+/-! ## Stage 1K: datum reference frame on fixed pins -/
+
+/-- info: 'TolStack.Region.Region.pos_of_check' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Region.Region.pos_of_check
+
+/-- info: 'TolStack.Frame.rot_norm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Frame.rot_norm
+
+/-- info: 'TolStack.Frame.body_place' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Frame.body_place
+
+/-- info: 'TolStack.Frame.feasible_of_fits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Frame.feasible_of_fits
+
+/-- info: 'TolStack.Frame.lands' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Frame.lands
+
+/-- info: 'TolStack.Frame.stud_enters' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.Frame.stud_enters
+
+/-- info: 'TolStack.FrameExamples.bracket_hole1_moves' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.FrameExamples.bracket_hole1_moves
+
+/-- info: 'TolStack.FrameExamples.bracket_hole1_lands' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.FrameExamples.bracket_hole1_lands
+
+/-- info: 'TolStack.FrameExamples.bracket_hole1_attained' does not depend on any axioms -/
+#guard_msgs in
+#print axioms TolStack.FrameExamples.bracket_hole1_attained
+
+/-- info: 'TolStack.FrameExamples.bracket_stud635500_hole1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.FrameExamples.bracket_stud635500_hole1
+
+/-- info: 'TolStack.FrameExamples.bracket_hole2_moves' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.FrameExamples.bracket_hole2_moves
+
+/-- info: 'TolStack.FrameExamples.bracket_hole2_lands' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.FrameExamples.bracket_hole2_lands
+
+/-- info: 'TolStack.FrameExamples.bracket_hole2_attained' does not depend on any axioms -/
+#guard_msgs in
+#print axioms TolStack.FrameExamples.bracket_hole2_attained
+
+/-- info: 'TolStack.FrameExamples.bracket_stud635500_hole2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.FrameExamples.bracket_stud635500_hole2
+
+/-- info: 'TolStack.FrameExamples.bracket_hole3_moves' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.FrameExamples.bracket_hole3_moves
+
+/-- info: 'TolStack.FrameExamples.bracket_hole3_lands' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.FrameExamples.bracket_hole3_lands
+
+/-- info: 'TolStack.FrameExamples.bracket_hole3_attained' does not depend on any axioms -/
+#guard_msgs in
+#print axioms TolStack.FrameExamples.bracket_hole3_attained
+
+/-- info: 'TolStack.FrameExamples.bracket_stud635500_hole3' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.FrameExamples.bracket_stud635500_hole3
+
+/-- info: 'TolStack.FrameExamples.bracket_hole4_moves' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.FrameExamples.bracket_hole4_moves
+
+/-- info: 'TolStack.FrameExamples.bracket_hole4_lands' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.FrameExamples.bracket_hole4_lands
+
+/-- info: 'TolStack.FrameExamples.bracket_hole4_attained' does not depend on any axioms -/
+#guard_msgs in
+#print axioms TolStack.FrameExamples.bracket_hole4_attained
+
+/-- info: 'TolStack.FrameExamples.bracket_stud635500_hole4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TolStack.FrameExamples.bracket_stud635500_hole4
+
+/-- info: 'TolStack.FrameExamples.bracket_bOnly_accepts_637000' does not depend on any axioms -/
+#guard_msgs in
+#print axioms TolStack.FrameExamples.bracket_bOnly_accepts_637000
+
+/-- info: 'TolStack.FrameExamples.bracket_stud637000_blocked' does not depend on any axioms -/
+#guard_msgs in
+#print axioms TolStack.FrameExamples.bracket_stud637000_blocked
 end Audit
 end TolStack

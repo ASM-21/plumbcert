@@ -1,0 +1,127 @@
+{
+  "type": "coupled_loop_n",
+  "name": "ball seated on three balls",
+  "note": "A 25 mm ball rests on three 10 mm balls that sit on a flat plate in bored pockets on a 15 mm pitch circle, at (15, 0), (-9, 12) and (-9, -12) mm. Unknowns: the seated ball's centre (x, y, z), z above the plate. Each contact closes |c - p_i|^2 = (R + r_i)^2 with lower ball centre p_i = (X_i, Y_i, r_i); every residual involves all three unknowns. Pocket positions +-10 um, ball radii +-2 um. Illustrative numbers.",
+  "vars": [
+    {
+      "name": "X1",
+      "label": "pocket 1 x",
+      "nominal": 15000,
+      "lowDev": -10,
+      "upDev": 10
+    },
+    {
+      "name": "Y1",
+      "label": "pocket 1 y",
+      "nominal": 0,
+      "lowDev": -10,
+      "upDev": 10
+    },
+    {
+      "name": "X2",
+      "label": "pocket 2 x",
+      "nominal": -9000,
+      "lowDev": -10,
+      "upDev": 10
+    },
+    {
+      "name": "Y2",
+      "label": "pocket 2 y",
+      "nominal": 12000,
+      "lowDev": -10,
+      "upDev": 10
+    },
+    {
+      "name": "X3",
+      "label": "pocket 3 x",
+      "nominal": -9000,
+      "lowDev": -10,
+      "upDev": 10
+    },
+    {
+      "name": "Y3",
+      "label": "pocket 3 y",
+      "nominal": -12000,
+      "lowDev": -10,
+      "upDev": 10
+    },
+    {
+      "name": "r1",
+      "label": "ball 1 radius",
+      "nominal": 5000,
+      "lowDev": -2,
+      "upDev": 2
+    },
+    {
+      "name": "r2",
+      "label": "ball 2 radius",
+      "nominal": 5000,
+      "lowDev": -2,
+      "upDev": 2
+    },
+    {
+      "name": "r3",
+      "label": "ball 3 radius",
+      "nominal": 5000,
+      "lowDev": -2,
+      "upDev": 2
+    },
+    {
+      "name": "R",
+      "label": "seated ball radius",
+      "nominal": 12500,
+      "lowDev": -2,
+      "upDev": 2
+    }
+  ],
+  "unknowns": [
+    {
+      "name": "x",
+      "label": "centre x",
+      "branch": {
+        "lo": -500,
+        "hi": 500
+      }
+    },
+    {
+      "name": "y",
+      "label": "centre y",
+      "branch": {
+        "lo": -500,
+        "hi": 500
+      }
+    },
+    {
+      "name": "z",
+      "label": "centre height",
+      "branch": {
+        "lo": 13500,
+        "hi": 14500
+      }
+    }
+  ],
+  "guess": [
+    0.0,
+    0.0,
+    14.0
+  ],
+  "band_hint": [
+    [
+      -20,
+      20
+    ],
+    [
+      -22,
+      22
+    ],
+    [
+      13983,
+      14045
+    ]
+  ],
+  "residuals": [
+    "(x - X1)*(x - X1) + (y - Y1)*(y - Y1) + z*z - 2*z*r1 - R*R - 2*R*r1",
+    "(x - X2)*(x - X2) + (y - Y2)*(y - Y2) + z*z - 2*z*r2 - R*R - 2*R*r2",
+    "(x - X3)*(x - X3) + (y - Y3)*(y - Y3) + z*z - 2*z*r3 - R*R - 2*R*r3"
+  ]
+}

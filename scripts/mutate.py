@@ -34,6 +34,9 @@ TARGETS = [
     ("tolstack", "TolStack/LoopFindings.lean"),
     ("tolstack", "TolStack/PatternExamples.lean"),
     ("tolstack", "TolStack/ImplicitExamples.lean"),
+    ("tolstack", "TolStack/CoupledExamples.lean"),
+    ("tolstack", "TolStack/CoupledNExamples.lean"),
+    ("tolstack", "TolStack/FrameExamples.lean"),
     ("dimcert", "DimCert/Formulas.lean"),
     ("lyapcert", "LyapCert/Examples.lean"),
     ("carbonsched", "CarbonSched/Examples.lean"),
@@ -83,6 +86,29 @@ EXPECTED_SURVIVORS: dict[str, str] = {
     # both ends by `cam_lo_attained` and `cam_hi_attained`.
     "tolstack:TolStack/ImplicitExamples.lean:556": "the cam window's upper limit has real margin "
                    "over the band; the band is pinned by cam_facts and its witnesses",
+    # tolstack/TolStack/FrameExamples.lean, the Stage 1K witnesses
+    # (`bracket_holeN_attained`, `bracket_stud637000_blocked`). Each is an
+    # existential with a concrete pose, and a literal that appears more than
+    # once can be changed at one place while the statement stays true: the
+    # rotation `t` inside the scale `Dq = S^2 q^2 + t^2` (t^2 is about 1e-8 of
+    # S^2 q^2 here, so even a tripled t moves the scale by about 1e-7, inside
+    # the 0.1 um rounding of the attained level), the
+    # hole's own `b` and `y` inside `offY` (a bigger move still beats the
+    # level), and the hole offset inside `StudEnters` (pinned where it occurs
+    # in `HoleOk`). Every other occurrence is pinned, and every literal of the
+    # universal claims (moves, lands, studs) is killed; the stud diameter is
+    # pinned to the unit (635590 checks, 635591 fails).
+    "tolstack:TolStack/FrameExamples.lean:41": "hole 1 witness: t in the Dq scale; one occurrence of a repeated witness literal",
+    "tolstack:TolStack/FrameExamples.lean:42": "hole 1 witness: t in the Dq scale; one occurrence of a repeated witness literal",
+    "tolstack:TolStack/FrameExamples.lean:69": "hole 2 witness: t in the Dq scale; one occurrence of a repeated witness literal",
+    "tolstack:TolStack/FrameExamples.lean:70": "hole 2 witness: t in the Dq scale; one occurrence of a repeated witness literal",
+    "tolstack:TolStack/FrameExamples.lean:71": "hole 2 witness: t in the Dq scale; one occurrence of a repeated witness literal",
+    "tolstack:TolStack/FrameExamples.lean:97": "hole 3 witness: t in the Dq scale; one occurrence of a repeated witness literal",
+    "tolstack:TolStack/FrameExamples.lean:99": "hole 3 witness: b and y inside offY; one occurrence of a repeated witness literal",
+    "tolstack:TolStack/FrameExamples.lean:125": "hole 4 witness: t in the Dq scale; one occurrence of a repeated witness literal",
+    "tolstack:TolStack/FrameExamples.lean:127": "hole 4 witness: b inside offY; one occurrence of a repeated witness literal",
+    "tolstack:TolStack/FrameExamples.lean:183": "6.370 blocked witness: t in the Dq scale; one occurrence of a repeated witness literal",
+    "tolstack:TolStack/FrameExamples.lean:184": "6.370 blocked witness: hole offset inside StudEnters; one occurrence of a repeated witness literal",
 }
 
 
@@ -90,15 +116,16 @@ def masked_spans(src: str) -> list[tuple[int, int]]:
     out = [(m.start(), m.end()) for m in re.finditer(r"/-.*?-/", src, re.S)]
     out += [(m.start(), m.end()) for m in re.finditer(r"--[^\n]*", src)]
     out += [(m.start(), m.end()) for m in re.finditer(r'"[^"\n]*"', src)]
-    # Piece theorems of a split certificate (`private theorem name_N :
-    # checkPosC ...`). Each restates one sub-box only so the kernel can check
-    # the tree in pieces. The claim is the composite theorem built from them
-    # with `checkPosC_split`, whose statement fixes the real box and is checked
-    # by the kernel. A piece whose sub-box is perturbed still closes, because
-    # both sides of the unification reduce to `true`, so its split points are
-    # search hints like the trees in the *Certs modules, not pinned claims.
+    # Piece theorems of a split certificate (`private theorem name_N : ...`,
+    # checkPosC in Stage 1H, checkX in Stage 1I). Each restates one sub-box
+    # only so the kernel can check the tree in pieces. The claim is the
+    # composite theorem built from them with the split lemma, whose statement
+    # fixes the real box and is checked by the kernel. A piece whose sub-box is
+    # perturbed still closes, because both sides of the unification reduce to
+    # `true`, so its split points are search hints like the trees in the
+    # *Certs modules, not pinned claims.
     out += [(m.start(), m.end()) for m in re.finditer(
-        r"private theorem \w+_\d+ : checkPosC.*?:= by decide \+kernel", src, re.S)]
+        r"private theorem \w+_\d+ :.*?:= by decide \+kernel", src, re.S)]
     return out
 
 
